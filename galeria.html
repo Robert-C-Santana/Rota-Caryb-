@@ -7,10 +7,10 @@
   <meta name="description" content="Galeria de fotografias da viagem técnica Rota Carybé por Salvador, Bahia.">
   <title>Galeria — Rota Carybé</title>
   <link rel="stylesheet" href="menu-dropdown.css?v=5">
-  <link rel="stylesheet" href="galeria.css?v=6">
+  <link rel="stylesheet" href="galeria.css?v=7">
   <script defer src="menu-dropdown.js?v=4"></script>
   <script defer src="assets/photos.js?v=1"></script>
-  <script defer src="app.js?v=6"></script>
+  <script defer src="app.js?v=7"></script>
 </head>
 <body class="gallery-page">
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -61,9 +61,14 @@
     <button class="lightbox-close" id="close" type="button" aria-label="Fechar fotografia">×</button>
     <button class="lightbox-arrow lightbox-prev" id="prev" type="button" aria-label="Fotografia anterior">‹</button>
     <figure class="lightbox-figure">
-      <img id="large-image" alt="">
+      <div class="lightbox-image-wrap">
+        <img id="large-image" alt="">
+        <button class="lightbox-download download-button" id="lightbox-download" type="button" aria-label="Baixar esta fotografia">
+          <span class="download-drone" aria-hidden="true"><svg viewBox="0 0 40 32"><path d="M13 12h14l-2 6H15zM5 7h8m14 0h8M8 5l-3 4 3 4m24-8 3 4-3 4M17 18l-2 9m10-9 2 9M15 27h12"/></svg></span>
+          <span class="download-label">Baixar fotografia</span><span class="download-check" aria-hidden="true">✓</span>
+        </button>
+      </div>
       <figcaption><span id="photo-number"></span></figcaption>
-      <button class="lightbox-download download-button" id="lightbox-download" type="button" aria-label="Baixar esta fotografia"><span class="download-drone" aria-hidden="true"><svg viewBox="0 0 40 32"><path d="M13 12h14l-2 6H15zM5 7h8m14 0h8M8 5l-3 4 3 4m24-8 3 4-3 4M17 18l-2 9m10-9 2 9M15 27h12"/></svg></span><span class="download-label">Baixar fotografia</span><span class="download-check" aria-hidden="true">✓</span></button>
     </figure>
     <button class="lightbox-arrow lightbox-next" id="next" type="button" aria-label="Próxima fotografia">›</button>
   </dialog>
