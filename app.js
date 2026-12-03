@@ -7,7 +7,9 @@
   const largeImage = document.getElementById("large-image");
   const caption = document.getElementById("photo-caption");
   const number = document.getElementById("photo-number");
-  let active = 0, touchStart = 0;
+  let active = 0;
+  let touchStart = 0;
+  let openingAnimation = null;
 
   if (!photos.length) {
     count.textContent = "coleção indisponível";
@@ -17,11 +19,13 @@
   }
 
   count.textContent = String(photos.length).padStart(2, "0") + " FOTOGRAFIAS";
+
   photos.forEach((photo, index) => {
-    const link = document.createElement("a");
+    const link = document.createElement("button");
+    link.type = "button";
     link.className = "photo-card";
-    link.href = photo.src;
     link.setAttribute("aria-label", "Ampliar fotografia " + (index + 1));
+
     const figure = document.createElement("figure");
     const image = document.createElement("img");
     image.src = photo.src;
@@ -29,9 +33,10 @@
     image.loading = index < 6 ? "eager" : "lazy";
     image.decoding = "async";
     image.addEventListener("error", () => {
-      image.alt = "Não foi possível carregar esta fotografia";
       link.classList.add("image-error");
+      image.alt = "Não foi possível carregar esta fotografia";
     }, { once: true });
+
     const legend = document.createElement("figcaption");
     const left = document.createElement("span");
     left.textContent = "ROTA CARYBÉ";
@@ -40,31 +45,99 @@
     legend.append(left, right);
     figure.append(image, legend);
     link.append(figure);
-    link.addEventListener("click", event => { event.preventDefault(); openPhoto(index); });
+    link.addEventListener("click", () => openPhoto(index, image));
     grid.append(link);
   });
 
-  function openPhoto(index) {
+  function targetRect(image) {
+    const naturalRatio = (image.naturalWidth || 4) / (image.naturalHeight || 3);
+    const maxWidth = window.innerWidth * 0.84;
+    const maxHeight = window.innerHeight * 0.78;
+    let width = maxWidth;
+    let height = width / naturalRatio;
+    if (height > maxHeight) {
+      height = maxHeight;
+      width = height * naturalRatio;
+    }
+    return {
+      left: (window.innerWidth - width) / 2,
+      top: (window.innerHeight - height) / 2,
+      width,
+      height
+    };
+  }
+
+  function openPhoto(index, sourceImage) {
     active = (index + photos.length) % photos.length;
     const photo = photos[active];
     largeImage.src = photo.src;
     largeImage.alt = photo.alt || "";
     caption.textContent = photo.caption || "Rota Carybé · Salvador, Bahia";
     number.textContent = String(active + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
-    if (!dialog.open) dialog.showModal();
+
+    if (!dialog.open) {
+      dialog.showModal();
+      if (sourceImage && sourceImage.complete) animateFromTile(sourceImage);
+    }
   }
-  document.getElementById("close").addEventListener("click", () => dialog.close());
-  document.getElementById("prev").addEventListener("click", () => openPhoto(active - 1));
-  document.getElementById("next").addEventListener("click", () => openPhoto(active + 1));
-  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+
+  function animateFromTile(sourceImage) {
+    const start = sourceImage.getBoundingClientRect();
+    const finish = targetRect(sourceImage);
+    const clone = sourceImage.cloneNode();
+    clone.className = "gallery-transition-image";
+    Object.assign(clone.style, {
+      position: "fixed",
+      zIndex: "1001",
+      left: start.left + "px",
+      top: start.top + "px",
+      width: start.width + "px",
+      height: start.height + "px",
+      objectFit: "cover",
+      margin: "0",
+      pointerEvents: "none"
+    });
+    document.body.append(clone);
+    largeImage.classList.add("is-transitioning");
+    openingAnimation = clone.animate([
+      { left: start.left + "px", top: start.top + "px", width: start.width + "px", height: start.height + "px", borderRadius: "2px" },
+      { left: finish.left + "px", top: finish.top + "px", width: finish.width + "px", height: finish.height + "px", borderRadius: "3px" }
+    ], { duration: 460, easing: "cubic-bezier(.2,.75,.25,1)", fill: "forwards" });
+
+    openingAnimation.onfinish = () => {
+      clone.remove();
+      largeImage.classList.remove("is-transitioning");
+      openingAnimation = null;
+    };
+  }
+
+  function changePhoto(direction) {
+    openPhoto(active + direction);
+  }
+
+  function closePhoto() {
+    if (openingAnimation) openingAnimation.cancel();
+    dialog.close();
+  }
+
+  document.getElementById("close").addEventListener("click", closePhoto);
+  document.getElementById("prev").addEventListener("click", () => changePhoto(-1));
+  document.getElementById("next").addEventListener("click", () => changePhoto(1));
+  largeImage.addEventListener("click", closePhoto);
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) closePhoto();
+  });
   document.addEventListener("keydown", event => {
     if (!dialog.open) return;
-    if (event.key === "ArrowLeft") openPhoto(active - 1);
-    if (event.key === "ArrowRight") openPhoto(active + 1);
+    if (event.key === "ArrowLeft") changePhoto(-1);
+    if (event.key === "ArrowRight") changePhoto(1);
+    if (event.key === "Escape") closePhoto();
   });
-  dialog.addEventListener("touchstart", event => { touchStart = event.changedTouches[0].clientX; }, { passive: true });
+  dialog.addEventListener("touchstart", event => {
+    touchStart = event.changedTouches[0].clientX;
+  }, { passive: true });
   dialog.addEventListener("touchend", event => {
     const distance = event.changedTouches[0].clientX - touchStart;
-    if (Math.abs(distance) > 55) openPhoto(active + (distance < 0 ? 1 : -1));
+    if (Math.abs(distance) > 55) changePhoto(distance < 0 ? 1 : -1);
   }, { passive: true });
 })();
