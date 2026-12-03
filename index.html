@@ -3,15 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#064b9b">
+  <meta name="theme-color" content="#063d8d">
   <meta name="description" content="Rota Carybé — uma viagem pela Bahia. Registro visual da viagem técnica a Salvador.">
   <title>Rota Carybé — Uma viagem pela Bahia</title>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script defer src="menu.js?v=2"></script>
 </head>
 <body>
   <main id="inicio" class="landing">
-    <img class="hero-artwork" src="file_000000003380820e96b0d10f4b60f20a.png" alt="Rota Carybé — Uma viagem pela Bahia. Registro da viagem técnica a Salvador, com identidade visual azul, amarela e vermelha.">
+    <picture class="hero-picture">
+      <source
+        media="(max-width: 700px), (hover: none) and (pointer: coarse)"
+        srcset="rota-carybe-mobile.png">
+      <img
+        class="hero-artwork"
+        src="rota-carybe-desktop.png"
+        alt="Rota Carybé — Uma viagem pela Bahia. Registro da viagem técnica a Salvador."
+        fetchpriority="high">
+    </picture>
+
     <header class="header">
       <nav class="nav" aria-label="Menu principal">
         <button class="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-list">
