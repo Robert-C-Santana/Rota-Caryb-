@@ -497,3 +497,15 @@ body.gallery-page{background:#fff2d8}
 .photo-card:nth-child(n){grid-column:auto!important;grid-row:auto!important}
 .photo-changing{animation:photoChange .28s cubic-bezier(.2,.75,.25,1) both!important}
 @keyframes photoChange{from{opacity:.45;transform:scale(.975);filter:blur(2px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+
+/* Rodapé com redes sociais e links das páginas institucionais */
+.gallery-footer{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px 48px;padding-top:34px;padding-bottom:34px}
+.footer-social{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:22px;padding:12px 0 4px}
+.social-link{display:grid;place-items:center;width:48px;height:48px;border:1.5px solid rgba(255,255,255,.55);border-radius:50%;color:#fff!important;background:rgba(255,255,255,.08);transition:transform .25s ease,background .25s ease,color .25s ease}
+.social-link svg{width:25px;height:25px}
+.social-link:hover,.social-link:focus-visible{background:var(--yellow);color:var(--deep)!important;transform:translateY(-4px) scale(1.06);outline:none}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-width:0}
+.footer-column h2{margin:0 0 4px;color:#fff;font-size:12px;letter-spacing:.18em}
+.footer-column a{line-height:1.55}
+.footer-bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:8px;font-size:10px;letter-spacing:.04em;font-weight:500}
+@media(max-width:600px){.gallery-footer{grid-template-columns:1fr 1fr;gap:22px 16px}.footer-column{align-items:center;text-align:center}.footer-column a{font-size:11px}.footer-bottom{justify-content:center;text-align:center;flex-direction:column;align-items:center}}
