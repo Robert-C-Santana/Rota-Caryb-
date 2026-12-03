@@ -260,3 +260,7 @@ body.gallery-page{background:#fff2d8}
 @keyframes numberGlow{0%,100%{box-shadow:0 0 0 4px rgba(255,189,0,.05)}50%{box-shadow:0 0 0 7px rgba(255,189,0,.13)}}
 @media(max-width:760px){.gallery-grid{padding:5px;gap:9px}.photo-card{border-width:3px}.lightbox-download{bottom:48px;min-height:42px}.lightbox-figure img{max-height:calc(100% - 104px)}}
 @media(prefers-reduced-motion:reduce){#photo-number{animation:none}}
+
+/* Mantém somente o contador sob a foto, sem legenda de localização */
+.lightbox-figure figcaption{display:flex!important;justify-content:center!important;width:100%;min-height:42px}
+#photo-number{display:inline-flex!important}
