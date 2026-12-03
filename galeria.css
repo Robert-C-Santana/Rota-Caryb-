@@ -420,3 +420,7 @@ body.gallery-page{background:#fff2d8}
   }
   .lightbox-image-wrap .lightbox-download .download-drone{width:18px;height:18px;flex-basis:18px}
 }
+
+
+/* O download foi removido da experiência de visualização */
+.lightbox-download,.download-button{display:none!important}
