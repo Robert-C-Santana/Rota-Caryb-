@@ -24,7 +24,9 @@ body{margin:0;min-width:280px;min-height:100vh;background:#064b9b;font-family:Ar
 .nav-list a:after{content:" ↗";font-size:.42em;vertical-align:top}
 @media(min-width:1921px){.hero-artwork{width:min(100%,1920px)}}
 @media(max-width:700px){
-  .landing{min-height:100svh;align-items:center;padding:0 0 12svh}
+  /* On phones, let the artwork begin at the top and keep the page content-height.
+     This avoids centering a short panoramic image inside a screen-tall blue block. */
+  .landing{min-height:0;min-height:auto;align-items:flex-start;padding:0}
   .hero-artwork{width:100%;height:auto;max-height:none;object-fit:contain}
   .nav{top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}
   .hamburger{width:44px;height:44px}
