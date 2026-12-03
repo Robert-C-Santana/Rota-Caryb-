@@ -1,20 +1,70 @@
 (() => {
- const photos=window.ROTA_PHOTOS||[],grid=document.querySelector("#grid"),count=document.querySelector("#count"),empty=document.querySelector("#empty"),dlg=document.querySelector("#viewer"),full=document.querySelector("#full"),caption=document.querySelector("#caption"),download=document.querySelector("#download");
- let current=0,startX=0;
- count.textContent=photos.length+" fotografias";
- empty.hidden=photos.length>0;
- photos.forEach((p,i)=>{
-   const link=document.createElement("a");link.className="tile gallery-link";link.href=p.src;link.title=p.caption||p.alt||"Rota Carybé";link.setAttribute("aria-label","Ampliar fotografia "+(i+1));
-   const figure=document.createElement("figure");figure.className="gallery-image";
-   const img=document.createElement("img");img.src=p.src;img.alt=p.alt||"";img.loading="lazy";img.decoding="async";
-   const figcaption=document.createElement("figcaption");figcaption.textContent=p.caption||p.alt||"Rota Carybé";
-   figure.append(img,figcaption);link.append(figure);link.addEventListener("click",e=>{e.preventDefault();show(i)});grid.append(link);
- });
- function show(i){if(!photos.length)return;current=(i+photos.length)%photos.length;const p=photos[current];full.src=p.src;full.alt=p.alt||"";caption.textContent=p.caption||p.alt||"Fotografia";download.href=p.src;download.download=p.src.split("/").pop()||"rota-carybe.jpg";if(!dlg.open)dlg.showModal()}
- document.querySelector("#close").onclick=()=>dlg.close();
- document.querySelector("#prev").onclick=()=>show(current-1);document.querySelector("#next").onclick=()=>show(current+1);
- dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
- document.addEventListener("keydown",e=>{if(!dlg.open)return;if(e.key==="ArrowLeft")show(current-1);if(e.key==="ArrowRight")show(current+1)});
- dlg.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX},{passive:true});
- dlg.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)show(current+(dx<0?1:-1))},{passive:true});
+  const photos = Array.isArray(window.ROTA_PHOTOS) ? window.ROTA_PHOTOS : [];
+  const grid = document.getElementById("grid");
+  const count = document.getElementById("count");
+  const status = document.getElementById("status");
+  const dialog = document.getElementById("lightbox");
+  const largeImage = document.getElementById("large-image");
+  const caption = document.getElementById("photo-caption");
+  const number = document.getElementById("photo-number");
+  let active = 0, touchStart = 0;
+
+  if (!photos.length) {
+    count.textContent = "coleção indisponível";
+    status.hidden = false;
+    status.textContent = "Não foi possível carregar o catálogo de fotografias. Atualize a página em alguns instantes.";
+    return;
+  }
+
+  count.textContent = String(photos.length).padStart(2, "0") + " FOTOGRAFIAS";
+  photos.forEach((photo, index) => {
+    const link = document.createElement("a");
+    link.className = "photo-card";
+    link.href = photo.src;
+    link.setAttribute("aria-label", "Ampliar fotografia " + (index + 1));
+    const figure = document.createElement("figure");
+    const image = document.createElement("img");
+    image.src = photo.src;
+    image.alt = photo.alt || "Fotografia da viagem Rota Carybé";
+    image.loading = index < 6 ? "eager" : "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => {
+      image.alt = "Não foi possível carregar esta fotografia";
+      link.classList.add("image-error");
+    }, { once: true });
+    const legend = document.createElement("figcaption");
+    const left = document.createElement("span");
+    left.textContent = "ROTA CARYBÉ";
+    const right = document.createElement("span");
+    right.textContent = String(index + 1).padStart(2, "0");
+    legend.append(left, right);
+    figure.append(image, legend);
+    link.append(figure);
+    link.addEventListener("click", event => { event.preventDefault(); openPhoto(index); });
+    grid.append(link);
+  });
+
+  function openPhoto(index) {
+    active = (index + photos.length) % photos.length;
+    const photo = photos[active];
+    largeImage.src = photo.src;
+    largeImage.alt = photo.alt || "";
+    caption.textContent = photo.caption || "Rota Carybé · Salvador, Bahia";
+    number.textContent = String(active + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
+    if (!dialog.open) dialog.showModal();
+  }
+  document.getElementById("close").addEventListener("click", () => dialog.close());
+  document.getElementById("prev").addEventListener("click", () => openPhoto(active - 1));
+  document.getElementById("next").addEventListener("click", () => openPhoto(active + 1));
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  document.addEventListener("keydown", event => {
+    if (!dialog.open) return;
+    if (event.key === "ArrowLeft") openPhoto(active - 1);
+    if (event.key === "ArrowRight") openPhoto(active + 1);
+  });
+  dialog.addEventListener("touchstart", event => { touchStart = event.changedTouches[0].clientX; }, { passive: true });
+  dialog.addEventListener("touchend", event => {
+    const distance = event.changedTouches[0].clientX - touchStart;
+    if (Math.abs(distance) > 55) openPhoto(active + (distance < 0 ? 1 : -1));
+  }, { passive: true });
 })();
