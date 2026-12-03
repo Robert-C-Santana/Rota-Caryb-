@@ -8,24 +8,25 @@ body{font-family:Arial,sans-serif}
 .hero-artwork{display:block;width:100%;height:auto;max-width:none;margin:0;padding:0;border:0;border-radius:0;outline:0;object-fit:contain;object-position:top center;vertical-align:top}
 .header{position:fixed;z-index:1000;top:0;right:0;left:0;height:0;pointer-events:none}
 .nav{position:fixed;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));pointer-events:auto;z-index:1001}
-.hamburger{width:52px;height:52px;border:1.5px solid rgba(255,255,255,.9);background:rgba(0,45,115,.78);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;cursor:pointer;position:relative;z-index:1003;backdrop-filter:blur(8px);box-shadow:0 3px 15px rgba(0,20,60,.28);transition:background .25s,border-color .25s,transform .25s}
-.hamburger:hover{background:#ffbd00;border-color:#ffbd00;transform:scale(1.04)}
+.hamburger{width:52px;height:52px;border:1.5px solid rgba(255,255,255,.72);background:rgba(4,48,112,.34);border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;cursor:pointer;position:relative;z-index:1003;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 3px 15px rgba(0,20,60,.18);transition:background .25s,border-color .25s,transform .25s}
+.hamburger:hover{background:rgba(255,189,0,.78);border-color:rgba(255,255,255,.9);transform:scale(1.04)}
 .hamburger:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .hamburger span{width:23px;height:2.5px;border-radius:4px;background:#fff;transition:transform .35s ease,opacity .25s ease,width .3s ease}
 .hamburger span:nth-child(2){width:17px;margin-left:6px}
-.nav.active .hamburger{background:#ffbd00;border-color:#ffbd00}
+.nav.active .hamburger{background:rgba(255,189,0,.82);border-color:rgba(255,255,255,.85)}
 .nav.active .hamburger span{background:#073c83}
 .nav.active .hamburger span:first-child{transform:translateY(8.5px) rotate(45deg)}
 .nav.active .hamburger span:nth-child(2){opacity:0;width:0}
 .nav.active .hamburger span:last-child{transform:translateY(-8.5px) rotate(-45deg)}
-.nav-list{position:absolute;top:64px;right:0;width:min(260px,calc(100vw - 32px));margin:0;padding:10px;list-style:none;background:#ffbd00;border:1px solid rgba(255,255,255,.45);border-radius:20px;box-shadow:0 14px 38px rgba(0,20,60,.32);display:grid;gap:4px;opacity:0;visibility:hidden;transform:translateY(-10px) scale(.96);transform-origin:top right;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility .22s;pointer-events:none}
-.nav.active .nav-list{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}
+/* Dropdown compacto e translúcido: sem camada cobrindo a página */
+.nav-list{position:absolute;top:64px;right:0;width:min(250px,calc(100vw - 28px));margin:0;padding:9px;list-style:none;background:rgba(3,43,101,.62);border:1px solid rgba(255,255,255,.32);border-radius:17px;box-shadow:0 12px 30px rgba(0,20,60,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;gap:3px;opacity:0;visibility:hidden;transform:scaleX(0);transform-origin:right center;transition:opacity .2s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility .2s;pointer-events:none}
+.nav.active .nav-list{opacity:1;visibility:visible;transform:scaleX(1);pointer-events:auto}
 .nav-list li{opacity:0;transform:translateX(12px);transition:opacity .2s ease,transform .25s ease}
 .nav.active .nav-list li{opacity:1;transform:translateX(0)}
 .nav.active .nav-list li:nth-child(2){transition-delay:.05s}
 .nav.active .nav-list li:nth-child(3){transition-delay:.1s}
-.nav-list a{display:flex;align-items:center;min-height:52px;padding:0 16px;border-radius:13px;color:#063879;font-size:17px;font-weight:800;letter-spacing:.01em;text-decoration:none;transition:background .2s,transform .2s}
-.nav-list a:hover,.nav-list a:focus-visible{background:rgba(255,255,255,.55);transform:translateX(3px);outline:none}
+.nav-list a{display:flex;align-items:center;min-height:49px;padding:0 15px;border-radius:11px;color:#fff;font-size:16px;font-weight:800;letter-spacing:.01em;text-decoration:none;transition:background .2s,transform .2s,color .2s}
+.nav-list a:hover,.nav-list a:focus-visible{background:rgba(255,189,0,.82);color:#073c83;transform:translateX(3px);outline:none}
 @media(max-width:700px){
  .landing{height:auto;min-height:0}
  .hero-picture{width:100%;max-width:none;margin:0}
@@ -34,7 +35,7 @@ body{font-family:Arial,sans-serif}
  .hamburger{width:46px;height:46px}
  .hamburger span{width:20px}
  .hamburger span:nth-child(2){width:15px}
- .nav-list{top:56px}
+ .nav-list{top:56px;width:min(230px,calc(100vw - 24px))}
 }
 @media(hover:none) and (pointer:coarse){
  .landing{height:auto;min-height:0}
