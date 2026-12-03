@@ -119,3 +119,31 @@ body.gallery-page{min-width:0}
 }
 @media(hover:hover) and (pointer:fine){.download-button{opacity:.0;transform:translateY(8px)}.photo-card:hover .download-button,.photo-card:focus-within .download-button{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.gallery-intro h1 .gallery-title-gradient{animation:none}.reveal-card{opacity:1;transform:none;transition:none}.download-drone,.load-more-icon{animation:none!important}}
+
+
+/* Refinamento visual da galeria: título com presença semelhante à capa */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+.gallery-intro h1{font-family:'Anton','Arial Narrow',Impact,sans-serif;font-size:clamp(36px,5.7vw,76px);font-weight:400;letter-spacing:.015em;line-height:1.04;text-transform:uppercase}
+.gallery-intro h1 .gallery-title-gradient{background-image:linear-gradient(100deg,#063d8d 0%,#147ac1 20%,#ffbd00 43%,#ffdf68 52%,#e52e35 74%,#063d8d 100%);background-size:260% 100%;text-shadow:0 2px 0 rgba(255,255,255,.12);animation:titleShimmer 10s ease-in-out infinite}
+.scroll-progress{position:fixed;top:0;left:0;z-index:1200;width:100%;height:4px;pointer-events:none;background:linear-gradient(90deg,#ffbd00,#e52e35,#147ac1);transform:scaleX(var(--scroll-progress,0));transform-origin:left center;box-shadow:0 1px 8px rgba(4,35,83,.25)}
+/* Cartões entram com suavidade sem criar espaços laterais no celular */
+.gallery-grid{width:100%;max-width:100%;margin-inline:auto}
+.photo-card{min-width:0;max-width:100%;contain:paint}
+.download-button{min-height:42px;padding-inline:13px;font-size:11px}
+.download-button.is-downloading{background:#ffbd00;color:#063879}
+.download-button.is-downloading .download-drone{animation:downloadFlight .9s cubic-bezier(.45,0,.55,1) infinite alternate}
+.download-button.is-downloading .download-label{letter-spacing:.04em}
+@keyframes downloadFlight{0%{transform:translate(0,2px) rotate(-8deg)}55%{transform:translate(5px,-8px) rotate(8deg)}100%{transform:translate(9px,-2px) rotate(-3deg)}}
+.load-more-button{isolation:isolate}
+.load-more-button:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.5) 48%,transparent 72%);transform:translateX(-130%);transition:transform .65s ease}
+.load-more-button:hover:before{transform:translateX(130%)}
+.load-more-button.is-loading{background:#f3b900;transform:scale(.98)}
+@media(max-width:760px){
+ .gallery-main{padding-left:12px;padding-right:12px}
+ .gallery-intro h1{font-size:clamp(34px,9.2vw,48px);letter-spacing:0}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .photo-card{border-radius:9px}
+ .download-button{min-height:34px;padding-inline:9px;font-size:10px}
+ .download-drone{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){.gallery-intro h1 .gallery-title-gradient{animation:none}.load-more-button:before{display:none}}
