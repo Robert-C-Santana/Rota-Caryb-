@@ -7,12 +7,13 @@
   <meta name="description" content="Galeria de fotografias da viagem técnica Rota Carybé por Salvador, Bahia.">
   <title>Galeria — Rota Carybé</title>
   <link rel="stylesheet" href="menu-dropdown.css?v=4">
-  <link rel="stylesheet" href="galeria.css?v=3">
+  <link rel="stylesheet" href="galeria.css?v=4">
   <script defer src="menu-dropdown.js?v=4"></script>
   <script defer src="assets/photos.js?v=1"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="app.js?v=4"></script>
 </head>
 <body class="gallery-page">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <header class="header">
     <nav class="nav" aria-label="Menu principal">
       <button class="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-list">
@@ -42,7 +43,8 @@
       </section>
       <section class="gallery-section" aria-label="Fotografias da viagem">
         <div class="gallery-grid" id="grid"></div>
-        <p class="gallery-status" id="status" role="status" hidden></p>\n        <div class="load-more-wrap"><button class="load-more-button" id="load-more" type="button"><span class="load-more-icon" aria-hidden="true">✦</span><span id="load-more-label">Mostrar mais fotografias</span><span class="load-more-arrow" aria-hidden="true">↗</span></button></div>
+        <p class="gallery-status" id="status" role="status" hidden></p>
+        <div class="load-more-wrap"><button class="load-more-button" id="load-more" type="button"><span class="load-more-icon" aria-hidden="true">✦</span><span id="load-more-label">Mostrar mais fotografias</span><span class="load-more-arrow" aria-hidden="true">↗</span></button></div>
       </section>
       <footer class="gallery-footer">
         <span>ROTA CARYBÉ</span>
