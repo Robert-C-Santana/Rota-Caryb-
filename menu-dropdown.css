@@ -44,3 +44,12 @@ body{font-family:Arial,sans-serif}
 }
 @media(max-width:380px){.hamburger{width:42px;height:42px}.nav-list{top:52px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* Controle com dimensões estáveis; não cresce nem encolhe com breakpoints */
+.nav{position:fixed!important;top:16px!important;right:16px!important;width:52px!important;height:52px!important;z-index:1001}
+.hamburger{position:absolute!important;top:0!important;right:0!important;width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important;transform:none!important}
+.hamburger:hover{transform:none!important}
+.nav-list{top:62px!important;right:0!important;width:248px!important;max-width:248px!important;min-width:248px!important}
+@media(max-width:700px){.nav{top:12px!important;right:12px!important;width:46px!important;height:46px!important}.hamburger{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important}.nav-list{top:54px!important;width:230px!important;min-width:230px!important;max-width:230px!important}}
+@media(max-width:380px){.nav{width:42px!important;height:42px!important}.hamburger{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important}.nav-list{top:50px!important}}
