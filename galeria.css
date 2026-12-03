@@ -492,3 +492,8 @@ body.gallery-page{background:#fff2d8}
  .gallery-intro h1 .gallery-title-gradient,.reveal-card.is-visible,.lightbox-figure #large-image{animation:none!important;transition:none!important}
  .reveal-card{opacity:1;transform:none}
 }
+
+/* Cartões regulares, com moldura branca no estilo de fotografia impressa */
+.photo-card:nth-child(n){grid-column:auto!important;grid-row:auto!important}
+.photo-changing{animation:photoChange .28s cubic-bezier(.2,.75,.25,1) both!important}
+@keyframes photoChange{from{opacity:.45;transform:scale(.975);filter:blur(2px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
