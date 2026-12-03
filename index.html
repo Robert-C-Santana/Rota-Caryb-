@@ -3,39 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11100f">
-  <meta name="description" content="Rota Carybé — uma galeria fotográfica de Salvador, Bahia.">
-  <title>Rota Carybé — Galeria</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <meta name="theme-color" content="#f2eee7">
+  <meta name="description" content="Rota Carybé — fotografias de uma viagem por Salvador, Bahia.">
+  <title>Rota Carybé — Salvador, Bahia</title>
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="#" aria-label="Rota Carybé, início">ROTA <span>CARYBÉ</span></a>
-    <p>Salvador · Bahia</p>
+  <header class="site-header">
+    <a class="wordmark" href="#inicio">ROTA <i>CARYBÉ</i></a>
+    <span class="header-place">SALVADOR, BAHIA <b>·</b> 2026</span>
+    <a class="header-link" href="#fotografias">VER FOTOGRAFIAS <span>↘</span></a>
   </header>
-  <main>
-    <section class="intro">
-      <p class="eyebrow">MEMÓRIAS EM IMAGENS</p>
-      <h1>Uma viagem,<br><em>muitas histórias.</em></h1>
-      <p class="lead">Um percurso por lugares, encontros e paisagens de Salvador.</p>
-      <a class="explore" href="#galeria">Explorar galeria <span>↓</span></a>
+
+  <main id="inicio">
+    <section class="opening">
+      <div class="opening-top"><span>DIÁRIO VISUAL DE UMA VIAGEM</span><span>BAHIA, BRASIL — 2026</span></div>
+      <h1>Salvador<br><em>em percurso.</em></h1>
+      <div class="opening-bottom">
+        <p>Uma coleção de instantes, caminhos e lugares.<br>Um olhar sobre a cidade, guardado em fotografias.</p>
+        <a href="#fotografias" class="round-link" aria-label="Ir para fotografias">↓</a>
+        <span class="vertical-note">ROTA CARYBÉ&nbsp; / &nbsp;CADERNO DE VIAGEM Nº 01</span>
+      </div>
     </section>
-    <section id="galeria" class="gallery-section">
-      <div class="section-head"><div><p class="eyebrow">REGISTROS DA ROTA</p><h2>Galeria</h2></div><span id="count">Carregando fotos…</span></div>
-      <div id="grid" class="grid" aria-live="polite"></div>
-      <p id="empty" class="empty" hidden>Nenhuma fotografia foi adicionada ainda. Inclua imagens na pasta <code>assets/photos/</code> e atualize <code>photos.js</code>.</p>
+
+    <section class="photo-section" id="fotografias">
+      <div class="section-title">
+        <div><span class="kicker">OS REGISTROS</span><h2>Fotografias<span class="period">.</span></h2></div>
+        <p id="count">Carregando coleção…</p>
+      </div>
+      <div id="grid" class="photo-grid" aria-live="polite"></div>
+      <p id="status" class="status" hidden></p>
     </section>
   </main>
-  <footer><span>ROTA CARYBÉ</span><span>Salvador, Bahia · 2026</span></footer>
-  <dialog id="viewer" aria-label="Visualização da fotografia">
-    <button class="close" id="close" aria-label="Fechar">×</button>
-    <button class="arrow prev" id="prev" aria-label="Foto anterior">‹</button>
-    <div class="viewer-image"><img id="full" alt=""><div class="viewer-caption"><span id="caption"></span> · <a id="download" download>Baixar foto ↓</a></div></div>
-    <button class="arrow next" id="next" aria-label="Próxima foto">›</button>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="#inicio">ROTA <i>CARYBÉ</i></a>
+    <span>Salvador, Bahia · 2026</span>
+    <a href="#inicio">VOLTAR AO INÍCIO ↑</a>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox">
+    <button class="lightbox-close" id="close" aria-label="Fechar">×</button>
+    <button class="lightbox-arrow left" id="prev" aria-label="Fotografia anterior">←</button>
+    <figure><img id="large-image" alt=""><figcaption><span id="photo-caption"></span><span id="photo-number"></span></figcaption></figure>
+    <button class="lightbox-arrow right" id="next" aria-label="Próxima fotografia">→</button>
   </dialog>
-  <script src="assets/photos.js?v=2"></script><script src="app.js?v=2"></script>
+  <script src="assets/photos.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
