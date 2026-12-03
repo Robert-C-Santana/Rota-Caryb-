@@ -69,3 +69,53 @@ body.gallery-page{margin:0;min-width:320px;background:var(--paper);color:var(--i
 @media(max-width:380px){.gallery-grid{grid-auto-rows:clamp(132px,42vw,170px)}.gallery-meta{font-size:8px}.gallery-footer{gap:12px}}
 @media(hover:none){.photo-card:hover{transform:none}.photo-card:active{transform:scale(.985)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Título em caixa alta com brilho inspirado no letreiro da capa */
+.gallery-intro h1{font-family:'DM Sans',Arial,sans-serif;font-size:clamp(30px,5.1vw,66px);font-weight:900;letter-spacing:-.055em;line-height:1.04;text-transform:uppercase}
+.gallery-intro h1 .gallery-title-gradient{display:inline-block;color:transparent;background:linear-gradient(105deg,#063d8d 0%,#1679bb 28%,#f0a900 52%,#e52e35 76%,#063d8d 100%);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;animation:titleShimmer 8s ease-in-out infinite}
+@keyframes titleShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+/* Revelação suave ligada ao movimento de rolagem */
+.reveal-card{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .65s ease,transform .7s cubic-bezier(.2,.75,.25,1);transition-delay:var(--reveal-delay,0ms)}
+.reveal-card.is-visible{opacity:1;transform:translateY(0) scale(1)}
+/* Botão de download inspirado na animação Order Button */
+.download-button{position:absolute;right:12px;bottom:12px;z-index:4;display:flex;align-items:center;gap:9px;min-height:40px;padding:0 14px 0 10px;border:1px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(5,48,111,.88);color:#fff;font:700 11px 'DM Sans',Arial,sans-serif;letter-spacing:.02em;box-shadow:0 5px 16px rgba(0,20,60,.24);backdrop-filter:blur(8px);cursor:pointer;transition:background .25s,transform .25s,box-shadow .25s;overflow:hidden}
+.download-button:hover{background:#ffbd00;color:#063879;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,20,60,.3)}
+.download-button:focus-visible{outline:3px solid #ffbd00;outline-offset:3px}
+.download-drone{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffbd00;color:#063879;transition:transform .5s,background .3s}
+.download-drone svg{width:19px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.download-check{display:none;font-size:16px;font-weight:900}
+.download-button.is-downloading .download-drone{animation:droneTakeoff .95s ease-in-out infinite alternate;background:#53e2c2}
+.download-button.is-downloading .download-label{animation:downloadPulse .75s ease-in-out infinite alternate}
+.download-button.is-done{background:#168b69}
+.download-button.is-done .download-drone{display:none}
+.download-button.is-done .download-check{display:inline}
+@keyframes droneTakeoff{from{transform:translateY(2px) rotate(-7deg)}to{transform:translate(5px,-9px) rotate(9deg)}}
+@keyframes downloadPulse{to{opacity:.45}}
+.load-more-wrap{display:flex;justify-content:center;padding:clamp(28px,4vw,48px) 0 8px}
+.load-more-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:54px;padding:0 24px;border:0;border-radius:999px;background:var(--yellow);color:var(--deep);font:800 14px 'DM Sans',Arial,sans-serif;box-shadow:0 8px 20px rgba(161,111,0,.18);cursor:pointer;overflow:hidden;transition:transform .25s,box-shadow .25s,background .25s}
+.load-more-button:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(161,111,0,.25);background:#ffd34c}
+.load-more-button:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+.load-more-icon{font-size:20px;transition:transform .55s}
+.load-more-arrow{font-size:19px;transition:transform .3s}
+.load-more-button:hover .load-more-icon{transform:rotate(90deg) scale(1.15)}
+.load-more-button:hover .load-more-arrow{transform:translate(3px,-3px)}
+.load-more-button.is-loading .load-more-icon{animation:loadSpin .75s linear infinite}
+.load-more-button.is-loading .load-more-arrow{opacity:0}
+.load-more-button:disabled{cursor:wait}
+@keyframes loadSpin{to{transform:rotate(360deg)}}
+/* Sem molduras ou recortes nas laterais: hero e galeria ocupam a largura real da tela */
+html,body{width:100%;max-width:100%;min-width:0;margin:0;padding:0;overflow-x:clip}
+body.gallery-page{min-width:0}
+.landing,.hero-picture,.hero-artwork{width:100%;max-width:none;margin-left:0;margin-right:0;border:0;border-radius:0;outline:0}
+.gallery-main{width:100%;max-width:none;margin-left:0;margin-right:0}
+@media(max-width:760px){
+ .gallery-main{padding-left:12px;padding-right:12px}
+ .gallery-grid{width:100%}
+ .photo-card{border-radius:9px}
+ .download-button{right:8px;bottom:8px;min-height:36px;padding:0 10px 0 8px;font-size:10px;gap:7px}
+ .download-drone{width:21px;height:21px}
+ .load-more-button{min-height:50px;padding:0 19px;font-size:13px}
+ .gallery-footer{margin-left:-12px;margin-right:-12px}
+}
+@media(hover:hover) and (pointer:fine){.download-button{opacity:.0;transform:translateY(8px)}.photo-card:hover .download-button,.photo-card:focus-within .download-button{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.gallery-intro h1 .gallery-title-gradient{animation:none}.reveal-card{opacity:1;transform:none;transition:none}.download-drone,.load-more-icon{animation:none!important}}
