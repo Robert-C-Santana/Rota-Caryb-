@@ -3,7 +3,6 @@ name: Importar fotografias da Rota Carybé
 on:
   push:
     paths:
-      - "rota-carybe-fotografias-originais.zip"
       - ".github/workflows/import-photos.yml"
   workflow_dispatch:
 
