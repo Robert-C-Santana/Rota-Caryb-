@@ -151,7 +151,7 @@
     const photo = photos[active];
     largeImage.src = photo.src;
     largeImage.alt = photo.alt || "";
-    number.textContent = String(active + 1).padStart(2, "0") + "  —  " + String(photos.length).padStart(2, "0");
+    if (number) number.textContent = "";
     if (lightboxDownload) {
       lightboxDownload.onclick = () => downloadPhoto(photo, lightboxDownload);
       lightboxDownload.classList.remove("is-downloading", "is-done");
