@@ -53,3 +53,8 @@ body{font-family:Arial,sans-serif}
 .nav-list{top:62px!important;right:0!important;width:248px!important;max-width:248px!important;min-width:248px!important}
 @media(max-width:700px){.nav{top:12px!important;right:12px!important;width:46px!important;height:46px!important}.hamburger{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important}.nav-list{top:54px!important;width:230px!important;min-width:230px!important;max-width:230px!important}}
 @media(max-width:380px){.nav{width:42px!important;height:42px!important}.hamburger{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important}.nav-list{top:50px!important}}
+
+/* Dropdown com dimensões consistentes e links da página atual */
+.nav-list{width:248px;max-width:min(248px,calc(100vw - 28px))}
+.nav-list a{white-space:normal}
+@media(max-width:700px){.nav-list{width:min(230px,calc(100vw - 24px));min-width:0;max-width:230px}}
