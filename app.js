@@ -21,8 +21,8 @@
   const moreLabel = document.getElementById("load-more-label");
   const dialog = document.getElementById("lightbox");
   const largeImage = document.getElementById("large-image");
-  const caption = document.getElementById("photo-caption");
   const number = document.getElementById("photo-number");
+  const lightboxDownload = document.getElementById("lightbox-download");
   const INITIAL = 30;
   const BATCH = 15;
   let shown = 0;
@@ -145,8 +145,14 @@
     const photo = photos[active];
     largeImage.src = photo.src;
     largeImage.alt = photo.alt || "";
-    caption.textContent = photo.caption || "Salvador, Bahia";
-    number.textContent = String(active + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
+    number.textContent = String(active + 1).padStart(2, "0") + "  —  " + String(photos.length).padStart(2, "0");
+    if (lightboxDownload) {
+      lightboxDownload.onclick = () => downloadPhoto(photo, lightboxDownload);
+      lightboxDownload.classList.remove("is-downloading", "is-done");
+      lightboxDownload.disabled = false;
+      const label = lightboxDownload.querySelector(".download-label");
+      if (label) label.textContent = "Baixar fotografia";
+    }
     if (!dialog.open) {
       dialog.showModal();
       if (sourceImage && sourceImage.complete) animateFromTile(sourceImage);
