@@ -1,0 +1,58 @@
+name: Importar fotografias da Rota Carybé
+
+on:
+  push:
+    paths:
+      - "rota-carybe-fotografias-originais.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Verificar e extrair as 113 fotografias
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f rota-carybe-fotografias-originais.zip
+          mkdir -p assets/photos
+          unzip -o -j rota-carybe-fotografias-originais.zip 'Fotografias/*.jpg' 'Fotografias/*.jpeg' 'Fotografias/*.webp' -d assets/photos
+          COUNT=$(find assets/photos -maxdepth 1 -type f | wc -l)
+          echo "Fotografias extraídas: $COUNT"
+          test "$COUNT" -eq 113
+
+      - name: Gerar catálogo da galeria
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files = sorted(p for p in Path("assets/photos").iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".webp", ".png"})
+          photos = [
+              {
+                  "src": f"assets/photos/{p.name}",
+                  "alt": f"Fotografia {i + 1} da viagem Rota Carybé",
+                  "caption": "Rota Carybé · Salvador, Bahia"
+              }
+              for i, p in enumerate(files)
+          ]
+          Path("assets/photos.js").write_text(
+              "window.ROTA_PHOTOS = " + json.dumps(photos, ensure_ascii=False, indent=2) + ";\n",
+              encoding="utf-8"
+          )
+          print(f"Catálogo criado com {len(photos)} fotografias.")
+          PY
+
+      - name: Remover ZIP e salvar as fotografias no repositório
+        run: |
+          rm rota-carybe-fotografias-originais.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/photos assets/photos.js
+          git commit -m "Adiciona as 113 fotografias da Rota Carybé"
+          git push
