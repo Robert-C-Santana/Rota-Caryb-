@@ -1,5 +1,19 @@
 (() => {
   const photos = Array.isArray(window.ROTA_PHOTOS) ? window.ROTA_PHOTOS : [];
+  const progressBar = document.getElementById("scroll-progress");
+  let progressTicking = false;
+  function updateScrollProgress() {
+    if (!progressBar) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    progressBar.style.setProperty("--scroll-progress", progress);
+    progressTicking = false;
+  }
+  window.addEventListener("scroll", () => {
+    if (!progressTicking) { window.requestAnimationFrame(updateScrollProgress); progressTicking = true; }
+  }, { passive: true });
+  window.addEventListener("resize", updateScrollProgress, { passive: true });
+  updateScrollProgress();
   const grid = document.getElementById("grid");
   const count = document.getElementById("count");
   const status = document.getElementById("status");
