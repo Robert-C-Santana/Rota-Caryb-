@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#063d8d">
   <meta name="description" content="Rota Carybé — uma viagem pela Bahia. Registro visual da viagem técnica a Salvador.">
   <title>Rota Carybé — Uma viagem pela Bahia</title>
-  <link rel="stylesheet" href="menu-dropdown.css?v=4">
-  <link rel="stylesheet" href="galeria.css?v=5">
+  <link rel="stylesheet" href="menu-dropdown.css?v=5">
+  <link rel="stylesheet" href="galeria.css?v=6">
   <script defer src="menu-dropdown.js?v=4"></script>
   <script defer src="assets/photos.js?v=1"></script>
-  <script defer src="app.js?v=5"></script>
+  <script defer src="app.js?v=6"></script>
 </head>
 <body class="gallery-page home-page">
   <header class="header">
@@ -19,9 +19,9 @@
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-list" id="nav-list" aria-hidden="true">
-        <li><a href="#inicio">Início</a></li>
+        <li><a href="#inicio">Página Inicial</a></li>
         <li><a href="#galeria">Galeria</a></li>
-        <li><a href="creditos.html">Créditos</a></li>
+        <li><a href="#sobre-projeto">Sobre o projeto</a></li>
       </ul>
     </nav>
   </header>
@@ -37,22 +37,35 @@
 
     <div id="galeria" class="gallery-main">
       <section class="gallery-intro" aria-labelledby="gallery-title">
-        <h1 id="gallery-title"><span class="gallery-title-gradient">GALERIA DE FOTOGRAFIAS</span></h1>
+        <h1 id="gallery-title"><span class="gallery-title-gradient">GALERIA</span></h1>
         <p>Um registro dos lugares, encontros e detalhes que fizeram parte da nossa viagem técnica. Cada imagem guarda um pedaço dessa experiência pela Bahia.</p>
       </section>
       <section class="gallery-section" aria-label="Fotografias da viagem">
         <div class="gallery-grid" id="grid"></div>
-        <p class="gallery-status" id="status" role="status" hidden></p>\n        <div class="load-more-wrap"><button class="load-more-button" id="load-more" type="button"><span class="load-more-icon" aria-hidden="true">✦</span><span id="load-more-label">Mostrar mais fotografias</span><span class="load-more-arrow" aria-hidden="true">↗</span></button></div>
+        <p class="gallery-status" id="status" role="status" hidden></p>
+        <div class="load-more-wrap"><button class="load-more-button" id="load-more" type="button"><span class="load-more-icon" aria-hidden="true">✦</span><span id="load-more-label">Mostrar mais fotografias</span><span class="load-more-arrow" aria-hidden="true">↗</span></button></div>
       </section>
+
       <footer class="gallery-footer">
-        <div class="footer-brand">
-          <strong>ROTA CARYBÉ</strong>
-          <span>Uma viagem pela Bahia</span>
+        <div class="footer-column footer-brand" id="sobre-projeto">
+          <h2>ROTA CARYBÉ</h2>
+          <a href="#inicio">Página Inicial</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#sobre-projeto">Sobre o projeto</a>
+          <p>Registro da nossa viagem técnica a Salvador, explorando história, cultura, arte e experiências pela Bahia.</p>
         </div>
-        <a class="footer-top" href="#inicio">Voltar ao início <span aria-hidden="true">↗</span></a>
-        <div class="footer-credit">
-          <span>INSTITUTO FEDERAL BAIANO</span>
-          <a href="creditos.html">Créditos e realização</a>
+        <div class="footer-column footer-resources">
+          <h2>RECURSOS</h2>
+          <a href="#direitos-imagem">Direitos de imagem</a>
+          <a href="#creditos">Créditos</a>
+          <a href="#agradecimentos">Agradecimentos</a>
+          <p id="direitos-imagem">As fotografias deste projeto são registros da viagem e devem ser utilizadas respeitando a imagem e a privacidade das pessoas retratadas.</p>
+          <p id="creditos">Projeto desenvolvido por estudantes, com organização e publicação digital da galeria.</p>
+          <p id="agradecimentos">Agradecemos aos professores, ao IF Baiano – Campus Santa Inês e a todos que fizeram parte dessa experiência.</p>
+        </div>
+        <div class="footer-bottom">
+          <span>Desenvolvido para fins estudantis <span class="bahia-hearts" aria-label="branco, azul e vermelho">🤍💙❤️</span></span>
+          <small>© 2026 · Rota Carybé</small>
         </div>
       </footer>
     </div>
@@ -63,7 +76,6 @@
     <button class="lightbox-arrow lightbox-prev" id="prev" type="button" aria-label="Fotografia anterior">‹</button>
     <figure class="lightbox-figure">
       <img id="large-image" alt="">
-      <figcaption><span id="photo-caption">Rota Carybé · Salvador, Bahia</span><span id="photo-number"></span></figcaption>
     </figure>
     <button class="lightbox-arrow lightbox-next" id="next" type="button" aria-label="Próxima fotografia">›</button>
   </dialog>
