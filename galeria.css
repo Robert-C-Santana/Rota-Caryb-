@@ -372,3 +372,51 @@ body.gallery-page{background:#fff2d8}
 @media(prefers-reduced-motion:reduce){
   .lightbox-image-wrap .lightbox-download{transition:none}
 }
+
+
+/* Lightbox translúcida: deixa a capa da página aparecer ao fundo */
+.lightbox{
+  background:rgba(2,18,39,.58)!important;
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
+}
+.lightbox::backdrop{background:rgba(2,18,39,.22)}
+.lightbox-figure{gap:0!important}
+.lightbox-image-wrap{
+  max-height:calc(100dvh - 170px);
+}
+.lightbox-image-wrap #large-image{
+  max-height:calc(100dvh - 170px);
+}
+.lightbox-image-wrap .lightbox-download{
+  position:static!important;
+  display:flex;
+  width:max-content;
+  max-width:100%;
+  min-height:35px!important;
+  margin:12px auto 0;
+  padding:0 13px 0 9px!important;
+  gap:7px;
+  border-width:1.5px;
+  font-size:10px!important;
+  letter-spacing:.035em;
+  transform:none!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.22);
+}
+.lightbox-image-wrap .lightbox-download:hover{transform:translateY(-1px)!important}
+.lightbox-image-wrap .lightbox-download .download-drone{
+  width:20px;height:20px;flex:0 0 20px
+}
+.lightbox-figure figcaption{display:none!important}
+@media(max-width:760px){
+  .lightbox{background:rgba(2,18,39,.54)!important}
+  .lightbox-image-wrap{max-height:calc(100dvh - 155px)}
+  .lightbox-image-wrap #large-image{max-height:calc(100dvh - 155px)}
+  .lightbox-image-wrap .lightbox-download{
+    min-height:32px!important;
+    margin-top:9px;
+    font-size:9px!important;
+    padding:0 11px 0 8px!important;
+  }
+  .lightbox-image-wrap .lightbox-download .download-drone{width:18px;height:18px;flex-basis:18px}
+}
