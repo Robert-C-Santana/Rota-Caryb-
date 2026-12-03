@@ -58,3 +58,6 @@ body{font-family:Arial,sans-serif}
 .nav-list{width:248px;max-width:min(248px,calc(100vw - 28px))}
 .nav-list a{white-space:normal}
 @media(max-width:700px){.nav-list{width:min(230px,calc(100vw - 24px));min-width:0;max-width:230px}}
+
+/* Espaçamento tipográfico dos itens do menu */
+.nav-list a{letter-spacing:.055em!important}
