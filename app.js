@@ -22,7 +22,6 @@
   const dialog = document.getElementById("lightbox");
   const largeImage = document.getElementById("large-image");
   const number = document.getElementById("photo-number");
-  const lightboxDownload = document.getElementById("lightbox-download");
   const INITIAL = 30;
   const BATCH = 15;
   let shown = 0;
@@ -39,42 +38,6 @@
   }
 
   if (count) count.remove();
-
-  async function downloadPhoto(photo, button) {
-    if (button.classList.contains("is-downloading")) return;
-    button.classList.add("is-downloading");
-    button.disabled = true;
-    const label = button.querySelector(".download-label");
-    const originalLabel = label ? label.textContent : "Baixar fotografia";
-    if (label) label.textContent = "Preparando...";
-    try {
-      const response = await fetch(photo.src, { cache: "force-cache" });
-      if (!response.ok) throw new Error("Falha ao carregar a fotografia");
-      const blob = await response.blob();
-      const objectUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = objectUrl;
-      link.download = (photo.src.split("/").pop() || "rota-carybe.jpg").split("?")[0];
-      link.style.display = "none";
-      document.body.append(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
-      if (label) label.textContent = "Fotografia salva!";
-      button.classList.add("is-done");
-    } catch (error) {
-      if (label) label.textContent = "Tentar novamente";
-      button.classList.remove("is-downloading");
-      button.disabled = false;
-      window.setTimeout(() => { if (label) label.textContent = originalLabel; }, 1800);
-      return;
-    }
-    window.setTimeout(() => {
-      button.classList.remove("is-downloading", "is-done");
-      button.disabled = false;
-      if (label) label.textContent = originalLabel;
-    }, 1800);
-  }
 
   function addPhoto(photo, index) {
     const card = document.createElement("article");
@@ -152,13 +115,6 @@
     largeImage.src = photo.src;
     largeImage.alt = photo.alt || "";
     if (number) number.textContent = "";
-    if (lightboxDownload) {
-      lightboxDownload.onclick = () => downloadPhoto(photo, lightboxDownload);
-      lightboxDownload.classList.remove("is-downloading", "is-done");
-      lightboxDownload.disabled = false;
-      const label = lightboxDownload.querySelector(".download-label");
-      if (label) label.textContent = "Baixar fotografia";
-    }
     if (!dialog.open) {
       dialog.showModal();
       if (sourceImage && sourceImage.complete) animateFromTile(sourceImage);
