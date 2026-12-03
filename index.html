@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="Rota Carybé — uma galeria fotográfica de Salvador, Bahia.">
+  <title>Rota Carybé — Galeria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#" aria-label="Rota Carybé, início">ROTA <span>CARYBÉ</span></a>
+    <p>Salvador · Bahia</p>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">MEMÓRIAS EM IMAGENS</p>
+      <h1>Uma viagem,<br><em>muitas histórias.</em></h1>
+      <p class="lead">Um percurso por lugares, encontros e paisagens de Salvador.</p>
+      <a class="explore" href="#galeria">Explorar galeria <span>↓</span></a>
+    </section>
+    <section id="galeria" class="gallery-section">
+      <div class="section-head"><div><p class="eyebrow">REGISTROS DA ROTA</p><h2>Galeria</h2></div><span id="count">Carregando fotos…</span></div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <p id="empty" class="empty" hidden>Nenhuma fotografia foi adicionada ainda. Inclua imagens na pasta <code>assets/photos/</code> e atualize <code>photos.js</code>.</p>
+    </section>
+  </main>
+  <footer><span>ROTA CARYBÉ</span><span>Salvador, Bahia · 2026</span></footer>
+  <dialog id="viewer" aria-label="Visualização da fotografia">
+    <button class="close" id="close" aria-label="Fechar">×</button>
+    <button class="arrow prev" id="prev" aria-label="Foto anterior">‹</button>
+    <figure><img id="full" alt=""><figcaption><span id="caption"></span><a id="download" download>Baixar foto ↓</a></figcaption></figure>
+    <button class="arrow next" id="next" aria-label="Próxima foto">›</button>
+  </dialog>
+  <script src="assets/photos.js"></script><script src="app.js"></script>
+</body>
+</html>
