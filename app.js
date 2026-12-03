@@ -40,28 +40,40 @@
 
   if (count) count.remove();
 
-  function downloadPhoto(photo, button) {
+  async function downloadPhoto(photo, button) {
     if (button.classList.contains("is-downloading")) return;
     button.classList.add("is-downloading");
     button.disabled = true;
     const label = button.querySelector(".download-label");
-    if (label) label.textContent = "Preparando";
-    const link = document.createElement("a");
-    link.href = photo.src;
-    const filename = photo.src.split("/").pop() || "rota-carybe.jpg";
-    link.download = filename;
-    document.body.append(link);
-    window.setTimeout(() => {
+    const originalLabel = label ? label.textContent : "Baixar fotografia";
+    if (label) label.textContent = "Preparando...";
+    try {
+      const response = await fetch(photo.src, { cache: "force-cache" });
+      if (!response.ok) throw new Error("Falha ao carregar a fotografia");
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = objectUrl;
+      link.download = (photo.src.split("/").pop() || "rota-carybe.jpg").split("?")[0];
+      link.style.display = "none";
+      document.body.append(link);
       link.click();
       link.remove();
-      if (label) label.textContent = "Foto salva!";
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 30000);
+      if (label) label.textContent = "Fotografia salva!";
       button.classList.add("is-done");
-      window.setTimeout(() => {
-        button.classList.remove("is-downloading", "is-done");
-        button.disabled = false;
-        if (label) label.textContent = "Download";
-      }, 1800);
-    }, 1050);
+    } catch (error) {
+      if (label) label.textContent = "Tentar novamente";
+      button.classList.remove("is-downloading");
+      button.disabled = false;
+      window.setTimeout(() => { if (label) label.textContent = originalLabel; }, 1800);
+      return;
+    }
+    window.setTimeout(() => {
+      button.classList.remove("is-downloading", "is-done");
+      button.disabled = false;
+      if (label) label.textContent = originalLabel;
+    }, 1800);
   }
 
   function addPhoto(photo, index) {
@@ -87,13 +99,7 @@
     open.append(figure);
     open.addEventListener("click", () => openPhoto(index, image));
 
-    const download = document.createElement("button");
-    download.type = "button";
-    download.className = "download-button";
-    download.setAttribute("aria-label", "Fazer download da fotografia " + (index + 1));
-    download.innerHTML = '<span class="download-drone" aria-hidden="true"><svg viewBox="0 0 40 32"><path d="M13 12h14l-2 6H15zM5 7h8m14 0h8M8 5l-3 4 3 4m24-8 3 4-3 4M17 18l-2 9m10-9 2 9M15 27h12"/></svg></span><span class="download-label">Download</span><span class="download-check" aria-hidden="true">✓</span>';
-    download.addEventListener("click", () => downloadPhoto(photo, download));
-    card.append(open, download);
+    card.append(open);
     grid.append(card);
     revealObserver ? revealObserver.observe(card) : card.classList.add("is-visible");
   }
