@@ -38,7 +38,7 @@
     return;
   }
 
-  count.textContent = String(photos.length).padStart(2, "0") + " FOTOGRAFIAS";
+  if (count) count.remove();
 
   function downloadPhoto(photo, button) {
     if (button.classList.contains("is-downloading")) return;
@@ -59,7 +59,7 @@
       window.setTimeout(() => {
         button.classList.remove("is-downloading", "is-done");
         button.disabled = false;
-        if (label) label.textContent = "Baixar foto";
+        if (label) label.textContent = "Download";
       }, 1800);
     }, 1050);
   }
@@ -83,21 +83,15 @@
       card.classList.add("image-error");
       image.alt = "Não foi possível carregar esta fotografia";
     }, { once: true });
-    const legend = document.createElement("figcaption");
-    const left = document.createElement("span");
-    left.textContent = "ROTA CARYBÉ";
-    const right = document.createElement("span");
-    right.textContent = String(index + 1).padStart(2, "0");
-    legend.append(left, right);
-    figure.append(image, legend);
+    figure.append(image);
     open.append(figure);
     open.addEventListener("click", () => openPhoto(index, image));
 
     const download = document.createElement("button");
     download.type = "button";
     download.className = "download-button";
-    download.setAttribute("aria-label", "Baixar fotografia " + (index + 1));
-    download.innerHTML = '<span class="download-drone" aria-hidden="true"><svg viewBox="0 0 40 32"><path d="M13 12h14l-2 6H15zM5 7h8m14 0h8M8 5l-3 4 3 4m24-8 3 4-3 4M17 18l-2 9m10-9 2 9M15 27h12"/></svg></span><span class="download-label">Baixar foto</span><span class="download-check" aria-hidden="true">✓</span>';
+    download.setAttribute("aria-label", "Fazer download da fotografia " + (index + 1));
+    download.innerHTML = '<span class="download-drone" aria-hidden="true"><svg viewBox="0 0 40 32"><path d="M13 12h14l-2 6H15zM5 7h8m14 0h8M8 5l-3 4 3 4m24-8 3 4-3 4M17 18l-2 9m10-9 2 9M15 27h12"/></svg></span><span class="download-label">Download</span><span class="download-check" aria-hidden="true">✓</span>';
     download.addEventListener("click", () => downloadPhoto(photo, download));
     card.append(open, download);
     grid.append(card);
@@ -118,7 +112,7 @@
       const remaining = photos.length - shown;
       moreButton.hidden = remaining <= 0;
       if (moreLabel) moreLabel.textContent = remaining > 0
-        ? "Mostrar mais fotografias (" + remaining + ")"
+        ? "Mostrar mais fotografias"
         : "Todas as fotografias exibidas";
     }
   }
@@ -151,7 +145,7 @@
     const photo = photos[active];
     largeImage.src = photo.src;
     largeImage.alt = photo.alt || "";
-    caption.textContent = photo.caption || "Rota Carybé · Salvador, Bahia";
+    caption.textContent = photo.caption || "Salvador, Bahia";
     number.textContent = String(active + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
     if (!dialog.open) {
       dialog.showModal();
