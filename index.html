@@ -3,52 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2eee7">
-  <meta name="description" content="Rota Carybé — fotografias de uma viagem por Salvador, Bahia.">
-  <title>Rota Carybé — Salvador, Bahia</title>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <meta name="theme-color" content="#064b9b">
+  <meta name="description" content="Rota Carybé — uma viagem pela Bahia. Registro visual da viagem técnica a Salvador, Bahia.">
+  <title>Rota Carybé — Uma viagem pela Bahia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
-  <header class="site-header">
-    <a class="wordmark" href="#inicio">ROTA <i>CARYBÉ</i></a>
-    <span class="header-place">SALVADOR, BAHIA <b>·</b> 2026</span>
-    <a class="header-link" href="#fotografias">VER FOTOGRAFIAS <span>↘</span></a>
-  </header>
-
-  <main id="inicio">
-    <section class="opening">
-      <div class="opening-top"><span>DIÁRIO VISUAL DE UMA VIAGEM</span><span>BAHIA, BRASIL — 2026</span></div>
-      <h1>Salvador<br><em>em percurso.</em></h1>
-      <div class="opening-bottom">
-        <p>Uma coleção de instantes, caminhos e lugares.<br>Um olhar sobre a cidade, guardado em fotografias.</p>
-        <a href="#fotografias" class="round-link" aria-label="Ir para fotografias">↓</a>
-        <span class="vertical-note">ROTA CARYBÉ&nbsp; / &nbsp;CADERNO DE VIAGEM Nº 01</span>
+  <main id="inicio" class="hero">
+    <div class="hero-sky" aria-hidden="true"></div>
+    <div class="hero-photo hero-photo-left" aria-hidden="true"></div>
+    <div class="hero-photo hero-photo-right" aria-hidden="true"></div>
+    <div class="bahia-ribbon" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="if-brand" href="#inicio" aria-label="IF Baiano, Campus Santa Inês">
+        <span class="if-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="if-name"><strong>INSTITUTO FEDERAL</strong><span>Baiano</span><span>Campus Santa Inês</span></span>
+      </a>
+      <div class="menu-wrap">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-menu">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-menu" id="site-menu" aria-label="Navegação principal" aria-hidden="true">
+          <a href="#inicio" class="menu-link">Início <span>↗</span></a>
+        </nav>
       </div>
-    </section>
+    </header>
 
-    <section class="photo-section" id="fotografias">
-      <div class="section-title">
-        <div><span class="kicker">OS REGISTROS</span><h2>Fotografias<span class="period">.</span></h2></div>
-        <p id="count">Carregando coleção…</p>
-      </div>
-      <div id="grid" class="photo-grid" aria-live="polite"></div>
-      <p id="status" class="status" hidden></p>
+    <section class="hero-content" aria-labelledby="hero-title">
+      <p class="eyebrow"><span></span> DIÁRIO DE UMA VIAGEM TÉCNICA <span></span></p>
+      <h1 id="hero-title" class="photo-title" aria-label="Rota Carybé">ROTA CARYBÉ</h1>
+      <p class="hero-subtitle">Uma viagem pela Bahia.</p>
+      <span class="yellow-stroke" aria-hidden="true"></span>
+      <p class="hero-description">Um registro da nossa viagem a Salvador, explorando<br class="desktop-break"> história, cultura, arte e os lugares que fazem da Bahia<br class="desktop-break"> um território de identidade e diversidade.</p>
+      <div class="hero-meta"><span>SALVADOR, BAHIA</span><span class="meta-dot"></span><span>2026</span></div>
     </section>
+    <div class="painted-baiana" aria-hidden="true"><span class="baiana-head"></span><span class="baiana-dress"></span></div>
+    <div class="bottom-tear" aria-hidden="true"></div>
+    <span class="side-note">IF BAIANO · CAMPUS SANTA INÊS</span>
   </main>
-
-  <footer class="site-footer">
-    <a class="wordmark" href="#inicio">ROTA <i>CARYBÉ</i></a>
-    <span>Salvador, Bahia · 2026</span>
-    <a href="#inicio">VOLTAR AO INÍCIO ↑</a>
-  </footer>
-
-  <dialog id="lightbox" class="lightbox">
-    <button class="lightbox-close" id="close" aria-label="Fechar">×</button>
-    <button class="lightbox-arrow left" id="prev" aria-label="Fotografia anterior">←</button>
-    <figure><img id="large-image" alt=""><figcaption><span id="photo-caption"></span><span id="photo-number"></span></figcaption></figure>
-    <button class="lightbox-arrow right" id="next" aria-label="Próxima fotografia">→</button>
-  </dialog>
-  <script src="assets/photos.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="menu.js?v=1"></script>
 </body>
 </html>
