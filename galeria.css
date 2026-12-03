@@ -509,3 +509,14 @@ body.gallery-page{background:#fff2d8}
 .footer-column a{line-height:1.55}
 .footer-bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:8px;font-size:10px;letter-spacing:.04em;font-weight:500}
 @media(max-width:600px){.gallery-footer{grid-template-columns:1fr 1fr;gap:22px 16px}.footer-column{align-items:center;text-align:center}.footer-column a{font-size:11px}.footer-bottom{justify-content:center;text-align:center;flex-direction:column;align-items:center}}
+
+/* Ajustes finais do rodapé: logos puras e encerramento centralizado */
+.gallery-footer{grid-template-columns:1fr 1fr;row-gap:24px}
+.footer-social{gap:34px;padding:10px 0 14px}
+.social-link{width:auto;height:auto;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:transparent!important;box-shadow:none;color:#fff!important;transition:transform .22s ease,opacity .22s ease}
+.social-link svg{display:block;width:58px;height:58px}
+.social-link:hover,.social-link:focus-visible{color:var(--yellow)!important;transform:translateY(-4px) scale(1.08);outline:none}
+.footer-bottom{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;padding-top:8px;text-align:center}
+.footer-bottom span{display:block}
+.footer-bottom small{display:block;font-size:11px;letter-spacing:.06em}
+@media(max-width:600px){.footer-social{gap:30px}.social-link svg{width:52px;height:52px}.footer-bottom{align-items:center;text-align:center}}
