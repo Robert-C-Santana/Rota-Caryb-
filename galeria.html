@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#063d8d">
+  <meta name="description" content="Galeria de fotografias da viagem técnica Rota Carybé por Salvador, Bahia.">
+  <title>Galeria — Rota Carybé</title>
+  <link rel="stylesheet" href="menu-dropdown.css?v=4">
+  <link rel="stylesheet" href="galeria.css?v=1">
+  <script defer src="menu-dropdown.js?v=3"></script>
+  <script defer src="assets/photos.js?v=1"></script>
+  <script defer src="app.js?v=1"></script>
+</head>
+<body class="gallery-page">
+  <header class="header">
+    <nav class="nav" aria-label="Menu principal">
+      <button class="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-list">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-list" id="nav-list" aria-hidden="true">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="galeria.html" aria-current="page">Galeria</a></li>
+        <li><a href="creditos.html">Créditos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="gallery-main">
+    <section class="gallery-intro" aria-labelledby="gallery-title">
+      <span class="eyebrow">ROTA CARYBÉ · SALVADOR, BAHIA</span>
+      <h1 id="gallery-title">Galeria de <span>fotografias</span></h1>
+      <p>Um registro dos lugares, encontros e detalhes que fizeram parte da nossa viagem técnica. Cada imagem guarda um pedaço dessa experiência pela Bahia.</p>
+      <div class="gallery-meta"><span id="count">113 FOTOGRAFIAS</span><span class="meta-line"></span><span>MEMÓRIAS EM IMAGENS</span></div>
+    </section>
+
+    <section class="gallery-section" aria-label="Fotografias da viagem">
+      <div class="gallery-grid" id="grid"></div>
+      <p class="gallery-status" id="status" role="status" hidden></p>
+    </section>
+
+    <footer class="gallery-footer">
+      <span>ROTA CARYBÉ</span>
+      <a href="index.html">Voltar ao início <span aria-hidden="true">↗</span></a>
+      <span>UMA VIAGEM PELA BAHIA</span>
+    </footer>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Visualização da fotografia">
+    <button class="lightbox-close" id="close" type="button" aria-label="Fechar fotografia">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="prev" type="button" aria-label="Fotografia anterior">‹</button>
+    <figure class="lightbox-figure">
+      <img id="large-image" alt="">
+      <figcaption><span id="photo-caption">Rota Carybé · Salvador, Bahia</span><span id="photo-number"></span></figcaption>
+    </figure>
+    <button class="lightbox-arrow lightbox-next" id="next" type="button" aria-label="Próxima fotografia">›</button>
+  </dialog>
+</body>
+</html>
