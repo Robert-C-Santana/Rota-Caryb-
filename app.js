@@ -1,49 +1,38 @@
 (() => {
   const photos = Array.isArray(window.ROTA_PHOTOS) ? window.ROTA_PHOTOS : [];
-  const progressBar = document.getElementById("scroll-progress");
-  let progressTicking = false;
-  function updateScrollProgress() {
-    if (!progressBar) return;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    progressBar.style.setProperty("--scroll-progress", progress);
-    progressTicking = false;
-  }
-  window.addEventListener("scroll", () => {
-    if (!progressTicking) { window.requestAnimationFrame(updateScrollProgress); progressTicking = true; }
-  }, { passive: true });
-  window.addEventListener("resize", updateScrollProgress, { passive: true });
-  updateScrollProgress();
   const grid = document.getElementById("grid");
-  const count = document.getElementById("count");
   const status = document.getElementById("status");
   const moreButton = document.getElementById("load-more");
   const moreLabel = document.getElementById("load-more-label");
   const dialog = document.getElementById("lightbox");
   const largeImage = document.getElementById("large-image");
-  const number = document.getElementById("photo-number");
   const INITIAL = 30;
   const BATCH = 15;
   let shown = 0;
   let active = 0;
-  let touchStart = 0;
+  let touchStart = null;
   let openingAnimation = null;
 
   if (!photos.length) {
-    count.textContent = "coleção indisponível";
     status.hidden = false;
-    status.textContent = "Não foi possível carregar o catálogo de fotografias. Atualize a página em alguns instantes.";
-    if (moreButton) moreButton.hidden = true;
+    status.textContent = "Não foi possível carregar as fotografias. Atualize a página em alguns instantes.";
+    moreButton.hidden = true;
     return;
   }
 
-  if (count) count.remove();
+  const revealObserver = "IntersectionObserver" in window
+    ? new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      }), { threshold: 0.08, rootMargin: "0px 0px 55px 0px" })
+    : null;
 
   function addPhoto(photo, index) {
     const card = document.createElement("article");
     card.className = "photo-card reveal-card";
-    card.style.setProperty("--reveal-delay", Math.min(index % BATCH, 8) * 45 + "ms");
-
+    card.style.setProperty("--reveal-delay", Math.min(index % BATCH, 8) * 35 + "ms");
     const open = document.createElement("button");
     open.type = "button";
     open.className = "photo-open";
@@ -54,89 +43,86 @@
     image.alt = photo.alt || "Fotografia da viagem Rota Carybé";
     image.loading = index < 6 ? "eager" : "lazy";
     image.decoding = "async";
-    image.addEventListener("error", () => {
-      card.classList.add("image-error");
-      image.alt = "Não foi possível carregar esta fotografia";
-    }, { once: true });
+    image.draggable = false;
+    image.addEventListener("error", () => card.classList.add("image-error"), { once: true });
     figure.append(image);
     open.append(figure);
     open.addEventListener("click", () => openPhoto(index, image));
-
     card.append(open);
     grid.append(card);
-    revealObserver ? revealObserver.observe(card) : card.classList.add("is-visible");
+    if (revealObserver) revealObserver.observe(card);
+    else card.classList.add("is-visible");
   }
-
-  const revealObserver = "IntersectionObserver" in window
-    ? new IntersectionObserver(entries => entries.forEach(entry => {
-        entry.target.classList.toggle("is-visible", entry.isIntersecting);
-      }), { threshold: 0.08, rootMargin: "0px 0px 60px 0px" })
-    : null;
 
   function renderMore(amount) {
     const end = Math.min(shown + amount, photos.length);
     for (let i = shown; i < end; i++) addPhoto(photos[i], i);
     shown = end;
-    if (moreButton) {
-      const remaining = photos.length - shown;
-      moreButton.hidden = remaining <= 0;
-      if (moreLabel) moreLabel.textContent = remaining > 0
-        ? "Mostrar mais fotografias"
-        : "Todas as fotografias exibidas";
-    }
+    const remaining = photos.length - shown;
+    moreButton.hidden = remaining <= 0;
+    if (moreLabel && remaining > 0) moreLabel.textContent = "Mostrar mais fotografias";
   }
 
-  if (moreButton) moreButton.addEventListener("click", () => {
-    if (moreButton.classList.contains("is-loading")) return;
-    moreButton.classList.add("is-loading");
+  moreButton.addEventListener("click", () => {
+    if (moreButton.disabled) return;
     moreButton.disabled = true;
-    if (moreLabel) moreLabel.textContent = "Revelando memórias...";
+    moreButton.classList.add("is-loading");
+    if (moreLabel) moreLabel.textContent = "Carregando fotografias...";
     window.setTimeout(() => {
       renderMore(BATCH);
-      moreButton.classList.remove("is-loading");
       moreButton.disabled = false;
-      if (shown >= photos.length && moreLabel) moreLabel.textContent = "Você viu todas as fotografias";
-    }, 650);
+      moreButton.classList.remove("is-loading");
+    }, 420);
   });
 
   function targetRect(image) {
     const ratio = (image.naturalWidth || 4) / (image.naturalHeight || 3);
-    const maxWidth = window.innerWidth * 0.84;
-    const maxHeight = window.innerHeight * 0.78;
+    const maxWidth = Math.max(180, window.innerWidth - (window.innerWidth <= 760 ? 104 : 190));
+    const maxHeight = Math.max(180, window.innerHeight - 112);
     let width = maxWidth;
     let height = width / ratio;
     if (height > maxHeight) { height = maxHeight; width = height * ratio; }
     return { left:(window.innerWidth-width)/2, top:(window.innerHeight-height)/2, width, height };
   }
 
-  function openPhoto(index, sourceImage) {
-    active = (index + photos.length) % photos.length;
-    const photo = photos[active];
-    largeImage.src = photo.src;
-    largeImage.alt = photo.alt || "";
-    if (number) number.textContent = "";
-    if (!dialog.open) {
-      dialog.showModal();
-      if (sourceImage && sourceImage.complete) animateFromTile(sourceImage);
-    }
-  }
-
   function animateFromTile(sourceImage) {
     const start = sourceImage.getBoundingClientRect();
     const finish = targetRect(sourceImage);
     const clone = sourceImage.cloneNode();
-    Object.assign(clone.style, { position:"fixed", zIndex:"1001", left:start.left+"px", top:start.top+"px", width:start.width+"px", height:start.height+"px", objectFit:"cover", margin:"0", pointerEvents:"none" });
+    Object.assign(clone.style, {
+      position:"fixed", zIndex:"1001", left:start.left+"px", top:start.top+"px",
+      width:start.width+"px", height:start.height+"px", objectFit:"contain",
+      margin:"0", pointerEvents:"none", userSelect:"none", borderRadius:"3px"
+    });
     document.body.append(clone);
-    largeImage.classList.add("is-transitioning");
     openingAnimation = clone.animate([
-      { left:start.left+"px", top:start.top+"px", width:start.width+"px", height:start.height+"px", borderRadius:"8px" },
-      { left:finish.left+"px", top:finish.top+"px", width:finish.width+"px", height:finish.height+"px", borderRadius:"3px" }
-    ], { duration:460, easing:"cubic-bezier(.2,.75,.25,1)", fill:"forwards" });
-    openingAnimation.onfinish = () => { clone.remove(); largeImage.classList.remove("is-transitioning"); openingAnimation = null; };
+      { left:start.left+"px", top:start.top+"px", width:start.width+"px", height:start.height+"px", opacity:1 },
+      { left:finish.left+"px", top:finish.top+"px", width:finish.width+"px", height:finish.height+"px", opacity:1 }
+    ], { duration:430, easing:"cubic-bezier(.2,.75,.25,1)" });
+    openingAnimation.onfinish = () => { clone.remove(); openingAnimation = null; };
+    openingAnimation.oncancel = () => clone.remove();
+  }
+
+  function openPhoto(index, sourceImage) {
+    active = (index + photos.length) % photos.length;
+    const photo = photos[active];
+    largeImage.classList.remove("photo-changing");
+    largeImage.src = photo.src;
+    largeImage.alt = photo.alt || "Fotografia da viagem Rota Carybé";
+    if (!dialog.open) {
+      dialog.showModal();
+      if (sourceImage && sourceImage.complete) animateFromTile(sourceImage);
+    } else {
+      void largeImage.offsetWidth;
+      largeImage.classList.add("photo-changing");
+    }
   }
 
   function changePhoto(direction) { openPhoto(active + direction); }
-  function closePhoto() { if (openingAnimation) openingAnimation.cancel(); dialog.close(); }
+  function closePhoto() {
+    if (openingAnimation) openingAnimation.cancel();
+    if (dialog.open) dialog.close();
+  }
   document.getElementById("close").addEventListener("click", closePhoto);
   document.getElementById("prev").addEventListener("click", () => changePhoto(-1));
   document.getElementById("next").addEventListener("click", () => changePhoto(1));
@@ -146,13 +132,24 @@
     if (!dialog.open) return;
     if (event.key === "ArrowLeft") changePhoto(-1);
     if (event.key === "ArrowRight") changePhoto(1);
-    if (event.key === "Escape") closePhoto();
   });
   dialog.addEventListener("touchstart", event => { touchStart = event.changedTouches[0].clientX; }, { passive:true });
   dialog.addEventListener("touchend", event => {
+    if (touchStart === null) return;
     const distance = event.changedTouches[0].clientX - touchStart;
     if (Math.abs(distance) > 55) changePhoto(distance < 0 ? 1 : -1);
+    touchStart = null;
   }, { passive:true });
+
+  document.addEventListener("contextmenu", event => {
+    if (event.target.closest(".photo-card, .lightbox-figure")) event.preventDefault();
+  });
+  document.addEventListener("dragstart", event => {
+    if (event.target.matches("img")) event.preventDefault();
+  });
+  document.addEventListener("selectstart", event => {
+    if (event.target.closest(".photo-card, .lightbox-figure")) event.preventDefault();
+  });
 
   renderMore(INITIAL);
 })();
