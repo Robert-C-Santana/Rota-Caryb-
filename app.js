@@ -92,10 +92,7 @@
 
   const revealObserver = "IntersectionObserver" in window
     ? new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
       }), { threshold: 0.08, rootMargin: "0px 0px 60px 0px" })
     : null;
 
