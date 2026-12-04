@@ -141,3 +141,7 @@ body.info-page{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(
 .info-page .hamburger,
 .info-page .menu-toggle,
 .info-page .nav-toggle{display:none!important;visibility:hidden!important;pointer-events:none!important}
+
+
+/* Divisória entre a identificação institucional e o conteúdo da página */
+.info-page .info-header{border-bottom:1px solid #e9eef1!important;}
