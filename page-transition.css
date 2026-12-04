@@ -1,0 +1,23 @@
+html.page-transition-ready::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  pointer-events:none;
+  background:linear-gradient(135deg,#063d8d 0%,#087db7 58%,#079fd4 100%);
+  transform:translateY(101%);
+  transition:transform .42s cubic-bezier(.76,0,.24,1);
+}
+html.page-transition-enter body{
+  animation:pageContentEnter .58s cubic-bezier(.2,.75,.25,1) both;
+}
+html.page-transition-leave::after{transform:translateY(0)}
+html.page-transition-leave body{pointer-events:none}
+@keyframes pageContentEnter{
+  from{opacity:.45;transform:translateY(12px);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  html.page-transition-ready::after{display:none}
+  html.page-transition-enter body{animation:none}
+}
