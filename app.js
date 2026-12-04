@@ -1,5 +1,19 @@
 (() => {
-  const photos = Array.isArray(window.ROTA_PHOTOS) ? window.ROTA_PHOTOS : [];
+  // Aceita somente fotografias locais do próprio acervo; descarta URLs externas
+  // ou caminhos inesperados caso o catálogo seja alterado indevidamente.
+  const photos = Array.isArray(window.ROTA_PHOTOS)
+    ? window.ROTA_PHOTOS.filter((photo) => {
+        if (!photo || typeof photo.src !== "string") return false;
+        try {
+          const url = new URL(photo.src, window.location.href);
+          return url.origin === window.location.origin
+            && url.pathname.startsWith("/Rota-Caryb-/assets/photos/")
+            && /\\.(?:jpe?g|png|webp)$/i.test(url.pathname);
+        } catch {
+          return false;
+        }
+      })
+    : [];
   const grid = document.getElementById("grid");
   const status = document.getElementById("status");
   const moreButton = document.getElementById("load-more");
@@ -43,6 +57,7 @@
     image.alt = photo.alt || "Fotografia da viagem Rota Carybé";
     image.loading = index < 6 ? "eager" : "lazy";
     image.decoding = "async";
+    image.referrerPolicy = "no-referrer";
     image.draggable = false;
     image.addEventListener("error", () => card.classList.add("image-error"), { once: true });
     figure.append(image);
@@ -107,6 +122,7 @@
     active = (index + photos.length) % photos.length;
     const photo = photos[active];
     largeImage.classList.remove("photo-changing");
+    largeImage.referrerPolicy = "no-referrer";
     largeImage.src = photo.src;
     largeImage.alt = photo.alt || "Fotografia da viagem Rota Carybé";
     if (!dialog.open) {
