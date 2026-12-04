@@ -62,7 +62,7 @@
     const hidden = navs.map(nav => [nav, nav.style.visibility]);
     navs.forEach(nav => nav.style.visibility = 'hidden');
     const target = document.elementFromPoint(x, y);
-    navs.forEach(([nav, visibility]) => nav.style.visibility = visibility);
+    hidden.forEach(([nav, visibility]) => nav.style.visibility = visibility);
 
     if (!target) return false;
     const image = target.closest('picture')?.querySelector('img') ||
