@@ -20,7 +20,7 @@
   const moreLabel = document.getElementById("load-more-label");
   const dialog = document.getElementById("lightbox");
   const largeImage = document.getElementById("large-image");
-  const INITIAL = 30;
+  const INITIAL = 18;
   const BATCH = 15;
   let shown = 0;
   let active = 0;
@@ -55,7 +55,8 @@
     const image = document.createElement("img");
     image.src = photo.src;
     image.alt = photo.alt || "Fotografia da viagem Rota Carybé";
-    image.loading = index < 6 ? "eager" : "lazy";
+    image.loading = index < 3 ? "eager" : "lazy";
+    if (index === 0) image.fetchPriority = "high";
     image.decoding = "async";
     image.referrerPolicy = "no-referrer";
     image.draggable = false;
