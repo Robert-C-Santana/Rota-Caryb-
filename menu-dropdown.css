@@ -61,3 +61,20 @@ body{font-family:Arial,sans-serif}
 
 /* Espaçamento tipográfico dos itens do menu */
 .nav-list a{letter-spacing:.055em!important}
+
+
+/* O botão alterna entre azul/branco conforme o fundo que fica atrás dele. */
+.nav.light-underlay:not(.active) .hamburger{
+  background:rgba(255,255,255,.94)!important;
+  border-color:rgba(6,61,141,.82)!important;
+}
+.nav.light-underlay:not(.active) .hamburger span{
+  background:#063d8d!important;
+}
+.nav:not(.light-underlay):not(.active) .hamburger{
+  background:rgba(6,61,141,.88)!important;
+  border-color:rgba(255,255,255,.92)!important;
+}
+.nav:not(.light-underlay):not(.active) .hamburger span{
+  background:#fff!important;
+}
