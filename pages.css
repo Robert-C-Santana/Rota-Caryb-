@@ -31,3 +31,35 @@ body.info-page{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(
 .info-section.reveal,.policy-block.reveal{transition-delay:var(--delay,0ms)}
 @media(max-width:650px){.info-header{min-height:58px;padding:12px 17px;font-size:8px}.back-link{font-size:11px}.info-main{padding:40px 22px 56px}.info-main h1{font-size:clamp(29px,9vw,39px)}.info-lead{margin-bottom:28px;font-size:15px}.info-section h2,.policy-block h2{font-size:16px}.info-section p,.policy-block p,.thanks-card p,.info-highlight p{font-size:11.5pt;line-height:1.65}.info-footer{flex-direction:column;gap:9px;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+/* Navegação compacta compartilhada pelas páginas institucionais */
+.info-header{position:relative;min-height:76px;padding:14px clamp(20px,5vw,72px);justify-content:center;border-bottom:0}
+.info-nav{position:absolute;top:12px;left:clamp(18px,5vw,64px);right:auto;z-index:20;width:52px;height:52px}
+.info-nav .hamburger{border-color:rgba(7,159,212,.55);background:#079fd4;box-shadow:0 5px 16px rgba(6,61,141,.14)}
+.info-nav .hamburger span{background:#fff}
+.info-nav.active .hamburger{background:#ffbd00}
+.info-nav.active .hamburger span{background:#063d8d}
+.info-nav .nav-list{top:61px;left:0;right:auto;width:260px;min-width:260px;max-width:calc(100vw - 36px);background:rgba(6,61,141,.94);border:1px solid rgba(255,255,255,.25);border-radius:13px}
+.info-nav .nav-list a{font-size:13px;letter-spacing:.07em;min-height:43px}
+.institution-label{display:block;padding:0 64px;color:#079fd4;font-size:clamp(10px,1.15vw,13px);font-weight:800;letter-spacing:.2em;text-align:center;text-transform:uppercase}
+.institution-label.is-visible{animation:institutionReveal .85s cubic-bezier(.2,.75,.25,1) both}
+@keyframes institutionReveal{from{opacity:0;transform:translateY(-8px);letter-spacing:.34em}to{opacity:1;transform:translateY(0);letter-spacing:.2em}}
+.info-footer{min-height:92px;flex-direction:column;gap:7px;padding:20px 18px;text-align:center}
+.info-footer>span{display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;color:#666;font-size:12px;font-weight:600;letter-spacing:0;line-height:1.5}
+.info-footer .bahia-hearts{display:inline!important;white-space:nowrap;margin:0}
+.info-footer small{display:block;color:#777;font-size:11px;letter-spacing:.06em}
+.policy-page .info-main h1{max-width:100%;font-size:clamp(29px,4.4vw,46px);letter-spacing:.015em;line-height:1.22;text-wrap:balance}
+@media(max-width:650px){
+ .info-header{min-height:68px;padding:12px 10px}
+ .info-nav{top:10px;left:12px;width:46px;height:46px}
+ .info-nav .hamburger{width:46px;height:46px;min-width:46px;min-height:46px;max-width:46px;max-height:46px}
+ .info-nav .nav-list{top:54px;width:238px;min-width:238px}
+ .institution-label{padding:0 54px;font-size:9px;letter-spacing:.13em}
+ .institution-label.is-visible{animation:institutionRevealMobile .8s ease both}
+ .info-footer{min-height:88px}
+ .info-footer>span{font-size:11px}
+ .info-footer small{font-size:10px}
+ .policy-page .info-main h1{font-size:clamp(27px,7.6vw,37px);letter-spacing:.005em}
+}
+@keyframes institutionRevealMobile{from{opacity:0;transform:translateY(-6px);letter-spacing:.24em}to{opacity:1;transform:translateY(0);letter-spacing:.13em}}
+@media(prefers-reduced-motion:reduce){.institution-label.is-visible{animation:none!important}}
