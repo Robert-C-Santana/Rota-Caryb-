@@ -134,3 +134,10 @@ body.info-page{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(
  .institution-label{padding:0 54px!important}
 }
 @media(prefers-reduced-motion:reduce){.info-header,.info-nav .nav-list,.info-nav .hamburger span{transition:none!important}}
+
+/* Páginas institucionais: não exibir qualquer navegação no cabeçalho */
+.info-page .info-nav,
+.info-page nav,
+.info-page .hamburger,
+.info-page .menu-toggle,
+.info-page .nav-toggle{display:none!important;visibility:hidden!important;pointer-events:none!important}
