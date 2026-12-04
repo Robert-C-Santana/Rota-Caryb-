@@ -617,3 +617,39 @@ body.gallery-page{background:#fff2d8}
  background-size:410px 100%;background-repeat:repeat-x;
 }
 .gallery-intro:before{display:none!important;content:none!important}
+
+
+/* Cabeçalho minimalista da galeria: fundo branco e animação tipográfica */
+.gallery-main:before{display:none!important;content:none!important}
+.gallery-intro{background:#fff!important;padding:clamp(54px,8vw,92px) 20px clamp(28px,4vw,42px)!important;margin:0!important}
+.gallery-intro:before,.gallery-intro h1:before,.gallery-intro h1:after{display:none!important;content:none!important}
+.gallery-intro h1{
+ display:block!important;width:max-content;max-width:100%;margin:0 auto 20px!important;padding:0!important;
+ color:#063d8d!important;font-family:Arial,Helvetica,sans-serif;font-size:clamp(58px,10vw,112px)!important;
+ font-weight:850!important;line-height:1!important;letter-spacing:.16em!important;text-indent:.16em!important;
+ text-align:center;text-transform:uppercase;text-shadow:none!important;
+}
+.gallery-intro h1 .gallery-title-gradient{
+ display:inline-flex!important;gap:.015em;color:#063d8d!important;-webkit-text-fill-color:#063d8d!important;
+ background:none!important;text-shadow:none!important;animation:none!important;
+}
+.gallery-title-gradient span{
+ display:inline-block;color:#063d8d;-webkit-text-fill-color:#063d8d;
+ opacity:0;transform:translateY(18px);
+ animation:galleryLetterIn .65s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.gallery-title-gradient span:nth-child(1){animation-delay:.04s}
+.gallery-title-gradient span:nth-child(2){animation-delay:.10s}
+.gallery-title-gradient span:nth-child(3){animation-delay:.16s}
+.gallery-title-gradient span:nth-child(4){animation-delay:.22s}
+.gallery-title-gradient span:nth-child(5){animation-delay:.28s}
+.gallery-title-gradient span:nth-child(6){animation-delay:.34s}
+.gallery-title-gradient span:nth-child(7){animation-delay:.40s}
+@keyframes galleryLetterIn{to{opacity:1;transform:translateY(0)}}
+.gallery-intro p{max-width:700px;margin:0 auto!important;color:#555;text-align:center}
+@media(max-width:700px){
+ .gallery-intro{padding:48px 18px 26px!important}
+ .gallery-intro h1{font-size:clamp(48px,13vw,76px)!important;letter-spacing:.12em!important;text-indent:.12em!important}
+ .gallery-intro p{font-size:14px;line-height:1.7}
+}
+@media(prefers-reduced-motion:reduce){.gallery-title-gradient span{opacity:1;transform:none;animation:none}}
