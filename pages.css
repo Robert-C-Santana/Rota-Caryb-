@@ -63,3 +63,11 @@ body.info-page{font-family:Arial,Helvetica,sans-serif;background:#fff;color:var(
 }
 @keyframes institutionRevealMobile{from{opacity:0;transform:translateY(-6px);letter-spacing:.24em}to{opacity:1;transform:translateY(0);letter-spacing:.13em}}
 @media(prefers-reduced-motion:reduce){.institution-label.is-visible{animation:none!important}}
+
+.info-nav .hamburger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:52px;height:52px;min-width:52px;min-height:52px;padding:0;border:1.5px solid rgba(7,159,212,.55);border-radius:50%;cursor:pointer;backdrop-filter:blur(10px);transition:background .25s,border-color .25s}
+.info-nav .hamburger span{display:block;width:22px;height:2px;margin:0;border-radius:4px;background:#fff;transition:transform .3s ease,opacity .2s ease}
+.info-nav .hamburger span:nth-child(2){width:16px;margin-left:6px}
+.info-nav.active .hamburger span:first-child{transform:translateY(8px) rotate(45deg)}
+.info-nav.active .hamburger span:nth-child(2){opacity:0}
+.info-nav.active .hamburger span:last-child{transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:650px){.info-nav .hamburger{width:46px;height:46px;min-width:46px;min-height:46px}.info-nav .hamburger span{width:20px}.info-nav .hamburger span:nth-child(2){width:15px}}
