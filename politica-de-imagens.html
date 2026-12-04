@@ -9,9 +9,20 @@
   <link rel="stylesheet" href="pages.css">
 </head>
 <body class="info-page policy-page">
-  <header class="info-header"><a href="index.html" class="back-link">← Voltar à Rota Carybé</a><span>INFORMAÇÕES SOBRE O ACERVO</span></header>
+  <header class="info-header">
+    <nav class="nav info-nav" aria-label="Menu do projeto">
+      <button class="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-list"><span></span><span></span><span></span></button>
+      <ul class="nav-list" id="nav-list" aria-hidden="true">
+        <li><a href="index.html">Página Inicial</a></li>
+        <li><a href="index.html#galeria">Galeria</a></li>
+        <li><a href="sobre-o-projeto.html">Sobre o projeto</a></li>
+        <li><a href="politica-de-imagens.html">Política de imagens</a></li>
+        <li><a href="agradecimentos.html">Agradecimentos</a></li>
+      </ul>
+    </nav>
+    <span class="institution-label reveal">IF BAIANO – CAMPUS SANTA INÊS</span>
+  </header>
   <main class="info-main">
-    <div class="info-kicker reveal">TRANSPARÊNCIA E RESPEITO</div>
     <h1 class="reveal">Política de Uso e <em>Reprodução de Imagens</em></h1>
     <p class="info-lead reveal">Conheça a origem do acervo e as orientações para utilização dos registros.</p>
     <article class="policy-content">
@@ -22,7 +33,11 @@
       <section class="policy-block reveal"><h2>Considerações finais</h2><p>A preservação do acervo fotográfico representa uma forma de valorizar a memória da viagem e compartilhar os conhecimentos construídos durante essa experiência.</p><p>O respeito à autoria, à privacidade e aos direitos de imagem é fundamental para a manutenção e a divulgação responsável deste espaço.</p></section>
     </article>
   </main>
-  <footer class="info-footer"><a href="index.html">Rota Carybé</a><span>© 2026 · Registro da nossa viagem técnica</span><a href="agradecimentos.html">Agradecimentos →</a></footer>
+  <footer class="info-footer">
+    <span>Desenvolvido para fins estudantis <span class="bahia-hearts" aria-label="branco, azul e vermelho">🤍💙❤️</span></span>
+    <small>© 2026 – Rota Carybé</small>
+  </footer>
+  <script src="menu-dropdown.js"></script>
   <script src="pages.js"></script>
 </body>
 </html>
