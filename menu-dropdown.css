@@ -78,3 +78,63 @@ body{font-family:Arial,sans-serif}
 .nav:not(.light-underlay):not(.active) .hamburger span{
   background:#fff!important;
 }
+
+
+/* Animação mais fluida do botão e do painel, preservando o vidro transparente. */
+.nav .hamburger{
+  transition:
+    background .28s ease,
+    border-color .28s ease,
+    box-shadow .35s ease,
+    transform .42s cubic-bezier(.2,.9,.25,1);
+}
+.nav.active .hamburger{
+  transform: rotate(90deg)!important;
+  box-shadow: 0 0 0 6px rgba(255,189,0,.13), 0 8px 24px rgba(0,18,55,.24);
+}
+.nav .hamburger span{
+  transition:
+    transform .42s cubic-bezier(.2,.9,.25,1),
+    opacity .22s ease,
+    width .28s ease;
+}
+.nav-list{
+  background:rgba(3,43,101,.30)!important;
+  border:1px solid rgba(255,255,255,.38)!important;
+  box-shadow:0 16px 38px rgba(0,20,60,.18)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(145%)!important;
+  backdrop-filter:blur(20px) saturate(145%)!important;
+  transform:translateY(-12px) scale(.94)!important;
+  transform-origin:top right!important;
+  transition:
+    opacity .28s ease,
+    transform .42s cubic-bezier(.16,1,.3,1),
+    visibility .28s!important;
+}
+.nav.active .nav-list{
+  transform:translateY(0) scale(1)!important;
+}
+.nav-list li{
+  opacity:0;
+  transform:translate3d(14px,0,0);
+  transition:opacity .28s ease,transform .38s cubic-bezier(.16,1,.3,1);
+}
+.nav.active .nav-list li{
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+.nav.active .nav-list li:nth-child(1){transition-delay:.06s}
+.nav.active .nav-list li:nth-child(2){transition-delay:.12s}
+.nav.active .nav-list li:nth-child(3){transition-delay:.18s}
+.nav-list a{
+  background:rgba(255,255,255,.035);
+  transition:background .22s ease,color .22s ease,transform .25s ease;
+}
+.nav-list a:hover,.nav-list a:focus-visible{
+  background:rgba(255,189,0,.68);
+}
+@media(prefers-reduced-motion:reduce){
+  .nav .hamburger,.nav .hamburger span,.nav-list,.nav-list li,.nav-list a{
+    transition:none!important;
+  }
+}
