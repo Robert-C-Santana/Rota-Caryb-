@@ -8,7 +8,7 @@
           const url = new URL(photo.src, window.location.href);
           return url.origin === window.location.origin
             && url.pathname.startsWith("/Rota-Caryb-/assets/photos/")
-            && /\\.(?:jpe?g|png|webp)$/i.test(url.pathname);
+            && /\.(?:jpe?g|png|webp)$/i.test(url.pathname);
         } catch {
           return false;
         }
