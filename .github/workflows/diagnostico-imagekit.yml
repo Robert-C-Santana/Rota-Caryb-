@@ -56,22 +56,34 @@ jobs:
                 console.log("RESULTADO | " + name + " | NÃO ENCONTRADO NA API");
                 continue;
               }
-              console.log("METADADOS | " + name + " | fileId=" + file.fileId + " | filePath=" + file.filePath + " | fileType=" + file.fileType);
+              console.log("LISTAGEM | " + name + " | fileId=" + file.fileId + " | filePath=" + file.filePath + " | fileType=" + file.fileType + " | url=" + file.url);
+
+              try {
+                const detailsResponse = await fetch("https://api.imagekit.io/v1/files/" + encodeURIComponent(file.fileId) + "/details", {
+                  headers: { Authorization: "Basic " + Buffer.from(key + ":").toString("base64") }
+                });
+                const detailsText = await detailsResponse.text();
+                console.log("DETAILS | " + name + " | HTTP " + detailsResponse.status + " | " + detailsText.slice(0, 1800).replace(/\\s+/g, " "));
+              } catch (error) {
+                console.log("DETAILS | " + name + " | ERRO | " + error.message);
+              }
+
               for (const [label, url] of [
                 ["URL_API", file.url],
                 ["SEM_QUERY", file.url.split("?")[0]]
               ]) {
                 try {
                   const response = await fetch(url, { method: "GET" });
+                  const requestId = response.headers.get("x-ik-requestId") || response.headers.get("x-ik-request-id") || "sem-request-id";
                   let detail = "";
                   if (!response.ok) {
                     detail = (await response.text()).slice(0, 500).replace(/\\s+/g, " ");
                   } else {
                     await response.body?.cancel();
                   }
-                  console.log("HTTP | " + name + " | " + label + " | " + response.status + " | " + response.headers.get("content-type") + (detail ? " | " + detail : ""));
+                  console.log("DELIVERY | " + name + " | " + label + " | " + response.status + " | " + response.headers.get("content-type") + " | requestId=" + requestId + (detail ? " | " + detail : ""));
                 } catch (error) {
-                  console.log("HTTP | " + name + " | " + label + " | ERRO | " + error.message);
+                  console.log("DELIVERY | " + name + " | " + label + " | ERRO | " + error.message);
                 }
               }
             }
