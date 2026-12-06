@@ -44,3 +44,21 @@ Validation workflow selector corrected.
 ### Revisão visual 2
 
 A interface foi recomposta para se aproximar das referências enviadas: abertura editorial escura, cartões horizontais coloridos, texto editorial com cápsula de vídeo, colagem assimétrica, galeria em mosaico e visualizador de foto com fundo desfocado. A prévia permanece isolada na branch `preview-ux-ui`.
+
+## Revisão visual 3 — composição baseada nas referências
+
+A página foi reordenada para refletir o fluxo visual solicitado:
+- banner original preservado no topo;
+- cartão flutuante sobre a base do banner como transição;
+- capítulo escuro de experiências com cartões grandes em carrossel horizontal e filtros;
+- narrativa editorial em tipografia grande com destaques e botão de vídeo dentro do texto;
+- colagem assimétrica de fotografias com elementos gráficos;
+- galeria por local em mosaico;
+- visualizador em tela cheia com fundo desfocado, fechar, anterior, próximo e compartilhar;
+- capítulo de encerramento e créditos.
+
+O cabeçalho usa três âncoras ópticas independentes: marca à esquerda, Menu exatamente no centro e paleta à direita. Depois da saída do banner, a marca/Menu dão lugar aos dois controles circulares.
+
+Prévia atualizada: https://raw.githack.com/Robert-C-Santana/Rota-Caryb-/preview-ux-ui/preview/index.html?rev=4
+
+Os banners são reutilizados diretamente da raiz do projeto. O catálogo de 249 imagens permanece vindo de `assets/photos.js`. Os vídeos continuam como espaços demonstrativos porque nenhum arquivo de vídeo original foi incluído no repositório.
