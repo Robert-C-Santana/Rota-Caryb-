@@ -3,36 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#063d8d">
+  <meta name="theme-color" content="#ffdc4e">
   <meta name="description" content="Agradecimentos a todos que fizeram parte da Rota Carybé.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://ik.imagekit.io data: blob:; connect-src 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
   <title>Agradecimentos | Rota Carybé</title>
-  <link rel="stylesheet" href="pages.css?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="page-transition.css?v=2">
+  <script defer src="menu-dropdown.js?v=16"></script>
   <script defer src="protecao.js?v=1"></script>
-  <link rel="stylesheet" href="page-transition.css?v=1">
-  <script defer src="page-transition.js?v=1"></script>
+  <script defer src="page-transition.js?v=2"></script>
 </head>
 <body class="info-page thanks-page">
-  <header class="info-header">
-    <span class="institution-label reveal">IF BAIANO – CAMPUS SANTA INÊS</span>
-  </header>
-  <main class="info-main thanks-main">
-    <h1 class="reveal">Nossos <em>Agradecimentos</em></h1>
-    <p class="info-lead reveal">Toda jornada é construída por muitas pessoas.</p>
-    <article class="thanks-card reveal">
-      <p>A realização de uma experiência como a Rota Carybé envolve dedicação, colaboração e o apoio de pessoas que tornam possível transformar uma proposta educativa em uma vivência marcante.</p>
-      <p>Registramos nossa gratidão ao <strong>Instituto Federal Baiano – Campus Santa Inês</strong>, pela oportunidade de proporcionar experiências que ampliam os horizontes da formação acadêmica, cultural e humana dos estudantes.</p>
-      <p>Aos professores, servidores e responsáveis pela organização e acompanhamento da viagem, agradecemos pelo empenho, pela orientação e pela dedicação durante todas as etapas dessa experiência.</p>
-      <p>Aos espaços culturais, instituições e profissionais que contribuíram para o desenvolvimento das atividades, agradecemos pela receptividade e pela oportunidade de conhecer mais profundamente a história, a arte e a cultura da Bahia.</p>
-      <p>A todos que compartilharam essa jornada, agradecemos pelos momentos vividos, pela parceria e por fazerem parte dessa experiência.</p>
-      <div class="thanks-ending">Nosso reconhecimento e gratidão a todos que tornaram a Rota Carybé possível.</div>
-    </article>
+  
+<header class="site-header">
+  <a class="brand-mark" href="index.html#inicio" aria-label="Rota Carybé — início">
+    <span class="brand-name">ROTA CARYBÉ</span><span class="brand-spark" aria-hidden="true">✳</span>
+  </a>
+  <div class="header-actions">
+    <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span>Menu</span><svg class="menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <button class="theme-button" id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema">
+      <svg class="moon-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25.5 20.8A12.4 12.4 0 0 1 11.2 6.5 12.7 12.7 0 1 0 25.5 20.8Z"/><path class="moon-eye" d="M12.5 14.2h.1m5 2.3h.1"/></svg>
+    </button>
+  </div>
+  <section class="menu-panel" id="site-menu" aria-hidden="true">
+    <div class="menu-panel-top"><p class="menu-kicker">Explore a Rota Carybé</p><button class="menu-close" id="menu-close" type="button" aria-label="Fechar menu">×</button></div>
+    <nav class="menu-links" aria-label="Navegação do site">
+      <a href="index.html#inicio"><span class="menu-shape shape-yellow" aria-hidden="true"></span>Início</a>
+      <a href="index.html#experiencia"><span class="menu-shape shape-coral" aria-hidden="true"></span>A experiência</a>
+      <a href="index.html#galeria"><span class="menu-shape shape-mint" aria-hidden="true"></span>Galeria</a>
+      <a href="sobre-o-projeto.html"><span class="menu-shape shape-iris" aria-hidden="true"></span>Sobre o projeto</a>
+    </nav>
+    <div class="menu-card-grid">
+      <a class="menu-card menu-card-yellow" href="index.html#galeria"><span class="menu-card-label">Memória visual</span><strong>249 registros da viagem</strong><span class="menu-card-cta">Explorar fotografias <b>↗</b></span></a>
+      <a class="menu-card menu-card-blue" href="sobre-o-projeto.html"><span class="menu-card-label">Conheça a proposta</span><strong>A arte como caminho para o conhecimento.</strong><span class="menu-card-cta">Sobre o projeto <b>↗</b></span></a>
+      <a class="menu-card menu-card-violet" href="index.html#experiencia"><span class="menu-card-label">Rota Carybé</span><strong>Lugares, encontros e novas perspectivas.</strong><span class="menu-card-cta">Ver a experiência <b>↗</b></span></a>
+      <a class="menu-card menu-card-coral" href="agradecimentos.html"><span class="menu-card-label">Feito em conjunto</span><strong>Uma jornada construída por muitas pessoas.</strong><span class="menu-card-cta">Agradecimentos <b>↗</b></span></a>
+    </div>
+    <div class="menu-panel-bottom"><span>IF Baiano · Campus Santa Inês</span><a href="politica-de-imagens.html">Política de imagens</a></div>
+  </section>
+</header>
+  <main id="inicio" class="info-main">
+    
+  <p class="eyebrow reveal"><span class="eyebrow-shape shape-coral"></span>UMA JORNADA COMPARTILHADA</p>
+  <h1 class="reveal">Nossos <em>agradecimentos.</em></h1>
+  <p class="info-lead reveal">Toda jornada é construída por muitas pessoas.</p>
+  <article class="thanks-card reveal">
+    <p>A realização de uma experiência como a Rota Carybé envolve dedicação, colaboração e o apoio de pessoas que tornam possível transformar uma proposta educativa em uma vivência marcante.</p>
+    <p>Registramos nossa gratidão ao <strong>Instituto Federal Baiano – Campus Santa Inês</strong>, pela oportunidade de proporcionar experiências que ampliam os horizontes da formação acadêmica, cultural e humana dos estudantes.</p>
+    <p>Aos professores, servidores e responsáveis pela organização e acompanhamento da viagem, agradecemos pelo empenho, pela orientação e pela dedicação durante todas as etapas dessa experiência.</p>
+    <p>Aos espaços culturais, instituições e profissionais que contribuíram para o desenvolvimento das atividades, agradecemos pela receptividade e pela oportunidade de conhecer mais profundamente a história, a arte e a cultura da Bahia.</p>
+    <p>A todos que compartilharam essa jornada, agradecemos pelos momentos vividos, pela parceria e por fazerem parte dessa experiência.</p>
+    <div class="thanks-ending">Nosso reconhecimento e gratidão a todos que tornaram a Rota Carybé possível.</div>
+  </article>
   </main>
   <footer class="info-footer">
-    <span>Desenvolvido para fins estudantis <span class="bahia-hearts" aria-label="branco, azul e vermelho">🤍💙❤️</span></span>
-    <small>© 2026 – Rota Carybé</small>
+    <a class="footer-brand" href="index.html#inicio">ROTA CARYBÉ <span>✳</span></a>
+    <span>IF Baiano · Campus Santa Inês</span>
+    <small>Desenvolvido para fins estudantis · © 2026</small>
   </footer>
-  <script src="pages.js"></script>
 </body>
 </html>
