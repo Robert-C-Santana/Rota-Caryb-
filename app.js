@@ -56,12 +56,12 @@
     open.setAttribute("aria-label", "Ampliar fotografia " + (index + 1));
     const figure = document.createElement("figure");
     const image = document.createElement("img");
-    image.src = photo.src;
+    image.referrerPolicy = "strict-origin-when-cross-origin";
     image.alt = photo.alt || "Fotografia da viagem Rota Carybé";
     image.loading = index < 3 ? "eager" : "lazy";
     if (index === 0) image.fetchPriority = "high";
     image.decoding = "async";
-    image.referrerPolicy = "strict-origin-when-cross-origin";
+    image.src = photo.src;
     image.draggable = false;
     image.addEventListener("error", () => card.classList.add("image-error"), { once: true });
     figure.append(image);
