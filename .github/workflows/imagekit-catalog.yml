@@ -58,7 +58,7 @@ jobs:
               }));
 
             if (!photos.length) throw new Error("Nenhuma fotografia encontrada em /Rota Carybé. O catálogo antigo foi preservado.");
-            fs.writeFileSync("assets/photos.js", "window.ROTA_PHOTOS = " + JSON.stringify(photos, null, 2) + ";\\n");
+            fs.writeFileSync("assets/photos.js", "window.ROTA_PHOTOS = " + JSON.stringify(photos, null, 2) + ";\n");
             console.log("Catálogo atualizado com " + photos.length + " fotografias. Vídeos e outros arquivos foram ignorados.");
           }
 
