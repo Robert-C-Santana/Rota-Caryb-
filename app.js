@@ -33,6 +33,20 @@
   let touchStart = null;
   let openingAnimation = null;
 
+  // Entrega versões responsivas pelo ImageKit: miniaturas leves na grade
+  // e uma versão maior somente quando a fotografia é aberta.
+  function imageKitVariant(source, width, quality) {
+    const url = new URL(source, window.location.href);
+    if (url.origin !== "https://ik.imagekit.io" || !url.pathname.startsWith("/n9kagb4pl/")) {
+      return source;
+    }
+    url.pathname = url.pathname.replace(
+      /^\/n9kagb4pl\//,
+      "/n9kagb4pl/tr:w-" + width + ",q-" + quality + ",f-auto/"
+    );
+    return url.href;
+  }
+
   if (!photos.length) {
     status.hidden = false;
     status.textContent = "Não foi possível carregar as fotografias. Atualize a página em alguns instantes.";
@@ -61,10 +75,16 @@
     const image = document.createElement("img");
     image.referrerPolicy = "strict-origin-when-cross-origin";
     image.alt = photo.alt || "Fotografia da viagem Rota Carybé";
-    image.loading = index < 3 ? "eager" : "lazy";
-    if (index === 0) image.fetchPriority = "high";
+    image.loading = index < 2 ? "eager" : "lazy";
+    image.fetchPriority = index === 0 ? "high" : "low";
     image.decoding = "async";
-    image.src = photo.src;
+    image.sizes = "(max-width: 760px) 50vw, 33vw";
+    image.srcset = [
+      imageKitVariant(photo.src, 420, 70) + " 420w",
+      imageKitVariant(photo.src, 720, 75) + " 720w",
+      imageKitVariant(photo.src, 1100, 78) + " 1100w"
+    ].join(", ");
+    image.src = imageKitVariant(photo.src, 720, 75);
     image.draggable = false;
     image.addEventListener("error", () => {
       // Segunda tentativa sem o parâmetro de versão gerado pelo ImageKit.
@@ -145,7 +165,7 @@
     const photo = photos[active];
     largeImage.classList.remove("photo-changing");
     largeImage.referrerPolicy = "strict-origin-when-cross-origin";
-    largeImage.src = photo.src;
+    largeImage.src = imageKitVariant(photo.src, 2000, 84);
     largeImage.alt = photo.alt || "Fotografia da viagem Rota Carybé";
     if (!dialog.open) {
       dialog.showModal();
