@@ -1,0 +1,50 @@
+name: Validar prévia UX/UI — Rota Carybé
+
+on:
+  push:
+    branches:
+      - preview-ux-ui
+    paths:
+      - "preview/**"
+      - "assets/photos.js"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-preview:
+    name: Validar estrutura e JavaScript
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter arquivos da branch de demonstração
+        uses: actions/checkout@v4
+
+      - name: Validar sintaxe JavaScript
+        run: node --check preview/rota.js
+
+      - name: Validar estrutura, segurança básica e catálogo
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const assert = require("node:assert/strict");
+          const html = fs.readFileSync("preview/index.html", "utf8");
+          const css = fs.readFileSync("preview/rota.css", "utf8");
+          const js = fs.readFileSync("preview/rota.js", "utf8");
+          const catalog = fs.readFileSync("assets/photos.js", "utf8");
+
+          for (const id of ["site-header", "menu-panel", "moment-track", "photo-grid", "photo-viewer", "section-dots", "video-dialog"]) {
+            assert.ok(html.includes('id="' + id + '"'), "Elemento ausente: " + id);
+          }
+          assert.ok(html.includes("Content-Security-Policy"), "CSP ausente");
+          assert.ok(html.includes('script src="./rota.js'), "Script externo da prévia ausente");
+          assert.ok(!/<script(?![^>]*\\bsrc=)[^>]*>/i.test(html), "Script inline não permitido");
+          assert.ok(css.includes("@media(max-width:760px)"), "Estilos mobile ausentes");
+          assert.ok(css.includes("@media(min-width:900px)"), "Estilos desktop ausentes");
+          assert.ok(js.includes("navigator.share"), "Compartilhamento nativo não configurado");
+          assert.ok(js.includes("IntersectionObserver"), "Carregamento/animação progressiva ausente");
+          assert.ok(js.includes("ik.imagekit.io"), "Validação do host ImageKit ausente");
+
+          const count = (catalog.match(/"src": "https:\\/\\//g) || []).length;
+          assert.equal(count, 249, "Esperadas 249 fotografias no catálogo; encontradas " + count);
+          console.log("Prévia validada: estrutura, CSP, responsividade, interações e 249 referências fotográficas.");
+          NODE
