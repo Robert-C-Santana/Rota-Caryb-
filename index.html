@@ -3,90 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://ik.imagekit.io data: blob:; connect-src 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="theme-color" content="#ffdc4e">
+  <meta name="description" content="Rota Carybé — uma experiência de arte, história e cultura baiana registrada em fotografias.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#063d8d">
-  <meta name="description" content="Rota Carybé — uma viagem pela Bahia. Registro visual da viagem técnica a Salvador.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://ik.imagekit.io data: blob:; connect-src 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
   <title>Rota Carybé — Uma viagem pela Bahia</title>
-  <link rel="stylesheet" href="menu-dropdown.css?v=10">
-  <link rel="stylesheet" href="galeria.css?v=9">
-  <script defer src="menu-dropdown.js?v=8"></script>
-  <script defer src="assets/photos.js?v=5"></script>
-  <script defer src="app.js?v=15"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ik.imagekit.io">
+  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="page-transition.css?v=2">
+  <script defer src="assets/photos.js?v=6"></script>
+  <script defer src="menu-dropdown.js?v=16"></script>
+  <script defer src="app.js?v=16"></script>
   <script defer src="protecao.js?v=1"></script>
-  <link rel="stylesheet" href="page-transition.css?v=1">
-  <script defer src="page-transition.js?v=1"></script>
+  <script defer src="page-transition.js?v=2"></script>
 </head>
 <body class="gallery-page home-page">
-  <header class="header">
-    <nav class="nav" aria-label="Menu principal">
-      <button class="hamburger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-list">
-        <svg class="menu-icon menu-icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H3"/><path d="M21 12H9"/><path d="M21 19H7"/></svg>
-        <svg class="menu-icon menu-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+  <header class="site-header">
+    <a class="brand-mark" href="#inicio" aria-label="Rota Carybé — início">
+      <span class="brand-name">ROTA CARYBÉ</span>
+      <span class="brand-spark" aria-hidden="true">✳</span>
+    </a>
+    <div class="header-actions">
+      <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+        <span>Menu</span>
+        <svg class="menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
-      <ul class="nav-list" id="nav-list" aria-hidden="true">
-        <li><a href="#inicio" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Início</span></a></li>
-        <li><a href="#galeria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/></svg><span>Galeria</span></a></li>
-        <li><a href="sobre-o-projeto.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Sobre</span></a></li>
-      </ul>
-    </nav>
+      <button class="theme-button" id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema">
+        <svg class="moon-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25.5 20.8A12.4 12.4 0 0 1 11.2 6.5 12.7 12.7 0 1 0 25.5 20.8Z"/><path class="moon-eye" d="M12.5 14.2h.1m5 2.3h.1"/></svg>
+      </button>
+    </div>
+
+    <section class="menu-panel" id="site-menu" aria-hidden="true">
+      <div class="menu-panel-top">
+        <p class="menu-kicker">Explore a Rota Carybé</p>
+        <button class="menu-close" id="menu-close" type="button" aria-label="Fechar menu">×</button>
+      </div>
+      <nav class="menu-links" aria-label="Navegação do site">
+        <a href="#inicio"><span class="menu-shape shape-yellow" aria-hidden="true"></span>Início</a>
+        <a href="#experiencia"><span class="menu-shape shape-coral" aria-hidden="true"></span>A experiência</a>
+        <a href="#galeria"><span class="menu-shape shape-mint" aria-hidden="true"></span>Galeria</a>
+        <a href="sobre-o-projeto.html"><span class="menu-shape shape-iris" aria-hidden="true"></span>Sobre o projeto</a>
+      </nav>
+      <div class="menu-card-grid">
+        <a class="menu-card menu-card-yellow" href="#galeria">
+          <span class="menu-card-label">Memória visual</span>
+          <strong>249 registros da viagem</strong>
+          <span class="menu-card-cta">Explorar fotografias <b>↗</b></span>
+        </a>
+        <a class="menu-card menu-card-blue" href="sobre-o-projeto.html">
+          <span class="menu-card-label">Conheça a proposta</span>
+          <strong>A arte como caminho para o conhecimento.</strong>
+          <span class="menu-card-cta">Sobre o projeto <b>↗</b></span>
+        </a>
+        <a class="menu-card menu-card-violet" href="#experiencia">
+          <span class="menu-card-label">Rota Carybé</span>
+          <strong>Lugares, encontros e novas perspectivas.</strong>
+          <span class="menu-card-cta">Ver a experiência <b>↗</b></span>
+        </a>
+        <a class="menu-card menu-card-coral" href="agradecimentos.html">
+          <span class="menu-card-label">Feito em conjunto</span>
+          <strong>Uma jornada construída por muitas pessoas.</strong>
+          <span class="menu-card-cta">Agradecimentos <b>↗</b></span>
+        </a>
+      </div>
+      <div class="menu-panel-bottom">
+        <span>IF Baiano · Campus Santa Inês</span>
+        <a href="politica-de-imagens.html">Política de imagens</a>
+      </div>
+    </section>
   </header>
 
   <main id="inicio">
-    <section class="landing" aria-label="Apresentação Rota Carybé">
+    <section class="hero-section" aria-label="Apresentação Rota Carybé">
       <picture class="hero-picture">
         <source media="(max-width: 700px)" srcset="file_0000000098dc820e9a42ae6792f499f4.png?v=4">
         <source media="(hover: none) and (pointer: coarse)" srcset="file_0000000098dc820e9a42ae6792f499f4.png?v=4">
         <img class="hero-artwork" src="rota-carybe-desktop.png?v=2" alt="Rota Carybé — Uma viagem pela Bahia. Registro da viagem técnica a Salvador." fetchpriority="high">
       </picture>
+      <a class="hero-scroll" href="#experiencia" aria-label="Descer para conhecer a experiência">
+        <span aria-hidden="true">↓</span>
+        <small>Role para explorar</small>
+      </a>
     </section>
 
-    <div id="galeria" class="gallery-main">
-      <section class="gallery-intro" aria-labelledby="gallery-title">
-        <h1 id="gallery-title"><span class="gallery-title-gradient">GALERIA</span></h1>
-        <p>Um registro dos lugares, encontros e detalhes que fizeram parte da nossa viagem técnica. Cada imagem guarda um pedaço dessa experiência pela Bahia.</p>
-      </section>
-      <section class="gallery-section" aria-label="Fotografias da viagem">
-        <div class="gallery-grid" id="grid"></div>
-        <p class="gallery-status" id="status" role="status" hidden></p>
-        <div class="load-more-wrap"><button class="load-more-button" id="load-more" type="button"><span class="load-more-icon" aria-hidden="true">✦</span><span id="load-more-label">Mostrar mais fotografias</span><span class="load-more-arrow" aria-hidden="true">↗</span></button></div>
-      </section>
+    <section class="experience-section section-wrap" id="experiencia">
+      <div class="experience-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-shape shape-yellow"></span>IF BAIANO · CAMPUS SANTA INÊS</p>
+        <h1>Uma rota de encontros, arte e <em>memória.</em></h1>
+        <p class="experience-lead">Uma experiência educativa para aproximar os estudantes da arte, da história e da cultura baiana — dentro e fora da sala de aula.</p>
+        <a class="text-link" href="sobre-o-projeto.html">Conheça o projeto <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="story-collage" id="story-collage" aria-label="Fotografias da experiência Rota Carybé"></div>
+      <div class="experience-stamp" aria-hidden="true">BAHIA<br>2026</div>
+    </section>
 
-      <footer class="gallery-footer">
-        <div class="footer-social" aria-label="Redes sociais">
-          <a class="social-link" href="https://www.instagram.com/2h.infotec?gwpx=bHV4YnFvaGsyZXpk" target="_blank" rel="noopener noreferrer" aria-label="Instagram da turma 2H">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6.5" r="1.2" fill="currentColor"/></svg>
-          </a>
-          <a class="social-link" href="https://github.com/Robert-C-Santana/Rota-Caryb-" target="_blank" rel="noopener noreferrer" aria-label="Repositório Rota Carybé no GitHub">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
-          </a>
+    <section class="timeline-section">
+      <div class="timeline-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-shape shape-mint"></span>DE ONDE VEM A ROTA</p>
+        <h2>Uma ideia que virou <em>experiência.</em></h2>
+      </div>
+      <div class="timeline-track">
+        <article class="timeline-card reveal">
+          <span class="timeline-year">2016</span>
+          <span class="timeline-dot shape-yellow" aria-hidden="true"></span>
+          <div>
+            <h3>O projeto começa</h3>
+            <p>A proposta é idealizada pela professora Rita Márcia Amparo Macedo, conectando arte, corpo, movimento e identidade cultural da Bahia.</p>
+          </div>
+        </article>
+        <article class="timeline-card reveal">
+          <span class="timeline-year">28.11.2026</span>
+          <span class="timeline-dot shape-coral" aria-hidden="true"></span>
+          <div>
+            <h3>Salvador em primeira pessoa</h3>
+            <p>A viagem técnica transforma conteúdos estudados em vivências, observações e lembranças compartilhadas.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="galeria">
+      <div class="gallery-heading section-wrap">
+        <div class="gallery-heading-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-shape shape-coral"></span>UM PEDAÇO DA VIAGEM</p>
+          <h2>Momentos que viraram <em>memória.</em></h2>
         </div>
-        <div class="footer-column footer-brand">
-          <h2>ROTA CARYBÉ</h2>
-          <a href="#inicio">Página Inicial</a>
-          <a href="#galeria">Galeria</a>
-          <a href="sobre-o-projeto.html">Sobre o projeto</a>
+        <p class="gallery-description reveal">Cada fotografia guarda um detalhe do caminho: os lugares, os encontros e tudo aquilo que fez parte da nossa experiência pela Bahia.</p>
+      </div>
+      <div class="gallery-section-inner section-wrap">
+        <div class="gallery-grid" id="grid" aria-label="Galeria de fotografias da viagem"></div>
+        <p class="gallery-status" id="status" role="status" hidden></p>
+        <div class="load-more-wrap">
+          <button class="load-more-button" id="load-more" type="button">
+            <span class="load-more-icon" aria-hidden="true">✳</span>
+            <span id="load-more-label">Mostrar mais fotografias</span>
+            <span class="load-more-arrow" aria-hidden="true">↗</span>
+          </button>
         </div>
-        <div class="footer-column footer-resources">
-          <h2>RECURSOS</h2>
-          <a href="politica-de-imagens.html">Política de Uso e Reprodução de Imagens</a>
-          <a href="agradecimentos.html">Agradecimentos</a>
-          
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="about-inner section-wrap">
+        <div class="about-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-shape shape-iris"></span>O SENTIDO DA ROTA</p>
+          <h2>A arte como caminho para o <em>conhecimento.</em></h2>
         </div>
-        <div class="footer-bottom">
-          <span>Desenvolvido para fins estudantis <span class="bahia-hearts" aria-label="branco, azul e vermelho">🤍💙❤️</span></span>
-          <small>© 2026 – Rota Carybé</small>
+        <div class="about-copy reveal">
+          <p>A Rota Carybé busca aproximar os estudantes da arte, da história e da cultura baiana por meio de experiências práticas e interdisciplinares.</p>
+          <p>Ao conhecer espaços culturais, obras de arte e patrimônios históricos, a aprendizagem ganha novas formas. O que antes estava nos livros passa a ser observado, vivido e compartilhado.</p>
+          <a class="about-link" href="sobre-o-projeto.html">Leia sobre o projeto <span aria-hidden="true">↗</span></a>
         </div>
-      </footer>    </div>
+        <div class="about-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </section>
   </main>
+
+  <nav class="section-dots" aria-label="Navegação por seções">
+    <a href="#inicio" class="is-active" aria-label="Início" aria-current="location"><span></span></a>
+    <a href="#experiencia" aria-label="A experiência"><span></span></a>
+    <a href="#galeria" aria-label="Galeria"><span></span></a>
+    <a href="#sobre" aria-label="Sobre o projeto"><span></span></a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="footer-top section-wrap">
+      <a class="footer-brand" href="#inicio">ROTA CARYBÉ<span>✳</span></a>
+      <p>Uma viagem pela Bahia.<br>Memórias que continuam com a gente.</p>
+      <div class="footer-links">
+        <a href="#inicio">Início</a>
+        <a href="#galeria">Galeria</a>
+        <a href="sobre-o-projeto.html">Sobre o projeto</a>
+        <a href="agradecimentos.html">Agradecimentos</a>
+        <a href="politica-de-imagens.html">Política de imagens</a>
+      </div>
+    </div>
+    <div class="footer-bottom section-wrap">
+      <span>IF Baiano · Campus Santa Inês</span>
+      <span>Desenvolvido para fins estudantis · © 2026</span>
+      <span class="footer-hearts" aria-label="branco, azul e vermelho">🤍 💙 ❤️</span>
+    </div>
+  </footer>
 
   <dialog class="lightbox" id="lightbox" aria-label="Visualização da fotografia">
     <button class="lightbox-close" id="close" type="button" aria-label="Fechar fotografia">×</button>
-    <button class="lightbox-arrow lightbox-prev" id="prev" type="button" aria-label="Fotografia anterior">‹</button>
     <figure class="lightbox-figure">
       <img id="large-image" alt="">
+      <figcaption><span id="photo-caption">Rota Carybé · Salvador, Bahia</span><span id="photo-count"></span></figcaption>
     </figure>
-    <button class="lightbox-arrow lightbox-next" id="next" type="button" aria-label="Próxima fotografia">›</button>
+    <div class="lightbox-controls">
+      <button class="lightbox-control" id="prev" type="button" aria-label="Fotografia anterior">←</button>
+      <button class="lightbox-control" id="next" type="button" aria-label="Próxima fotografia">→</button>
+      <button class="lightbox-share" id="share" type="button"><span aria-hidden="true">↗</span> Compartilhar</button>
+    </div>
   </dialog>
 </body>
 </html>
