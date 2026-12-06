@@ -84,8 +84,10 @@ homeButton.addEventListener("click", () => {
 
 // Navbar adapta contraste ao plano visual que está atrás dela.
 const toneSections = $$("[data-header-tone]");
+const hero = $("#hero");
 const updateHeader = () => {
-  const scrolled = window.scrollY > Math.max(160, window.innerHeight * .48);
+  const heroEnd = Math.max(120, (hero?.offsetHeight || window.innerHeight) - 76);
+  const scrolled = window.scrollY > heroEnd;
   header.classList.toggle("is-scrolled", scrolled);
   if (scrolled && menuOpen) {
     menuPanel.classList.remove("is-open");
@@ -145,21 +147,42 @@ const momentCards = $$(".moment-card", track);
 const updateMomentRotation = () => {
   const centre = track.scrollLeft + track.clientWidth / 2;
   momentCards.forEach((card, index) => {
+    if (card.hidden) return;
     const cardCentre = card.offsetLeft + card.offsetWidth / 2;
     const relative = (cardCentre - centre) / Math.max(1, track.clientWidth);
-    const baseTilt = index % 2 === 0 ? -6 : 7;
-    const tilt = Math.max(-9, Math.min(9, baseTilt + relative * 1.8));
+    const baseTilt = index % 2 === 0 ? -7 : 7;
+    const tilt = Math.max(-11, Math.min(11, baseTilt + relative * 2));
     card.style.setProperty("--card-tilt", tilt.toFixed(2) + "deg");
-    card.style.setProperty("--carousel-y", Math.max(-7, Math.min(7, relative * -10)).toFixed(2) + "deg");
-    card.classList.toggle("is-near", Math.abs(relative) < .48);
+    card.style.setProperty("--carousel-y", Math.max(-9, Math.min(9, relative * -13)).toFixed(2) + "deg");
+    card.classList.toggle("is-near", Math.abs(relative) < .5);
   });
 };
 track.addEventListener("scroll", updateMomentRotation, { passive: true });
 window.addEventListener("resize", updateMomentRotation, { passive: true });
 const moveMoment = (direction) => {
-  const first = momentCards.find((card) => getComputedStyle(card).display !== "none");
-  track.scrollBy({ left: direction * ((first?.offsetWidth || 340) + 22), behavior: "smooth" });
+  const first = momentCards.find((card) => !card.hidden);
+  track.scrollBy({ left: direction * ((first?.offsetWidth || 300) + 14), behavior: "smooth" });
 };
+// Mouse/trackpad drag for desktop; native horizontal touch gestures remain available on mobile.
+let dragStart = null;
+track.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "touch" || event.button !== 0) return;
+  dragStart = { x: event.clientX, scroll: track.scrollLeft, moved: false };
+  track.setPointerCapture?.(event.pointerId);
+});
+track.addEventListener("pointermove", (event) => {
+  if (!dragStart) return;
+  const delta = event.clientX - dragStart.x;
+  if (Math.abs(delta) > 5) dragStart.moved = true;
+  if (dragStart.moved) track.scrollLeft = dragStart.scroll - delta;
+});
+const stopDrag = () => { dragStart = null; };
+track.addEventListener("pointerup", stopDrag);
+track.addEventListener("pointercancel", stopDrag);
+track.addEventListener("lostpointercapture", stopDrag);
+track.addEventListener("click", (event) => {
+  if (dragStart?.moved) event.preventDefault();
+}, true);
 $("#carousel-prev").addEventListener("click", () => moveMoment(-1));
 $("#carousel-next").addEventListener("click", () => moveMoment(1));
 updateMomentRotation();
