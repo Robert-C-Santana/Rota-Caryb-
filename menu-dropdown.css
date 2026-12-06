@@ -181,3 +181,29 @@ body{font-family:Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){
  .nav .nav-list,.nav .hamburger,.nav .hamburger span,.nav-list li{transition:none!important;clip-path:none!important}
 }
+
+
+/* Menu Rota Carybé — painel compacto com ícones Lucide inline */
+.hamburger{display:grid!important;place-items:center!important;gap:0!important;padding:0!important;color:#fff!important}
+.hamburger .menu-icon{position:absolute;width:25px;height:25px;display:block;transition:opacity .28s ease,transform .42s cubic-bezier(.2,.85,.25,1)}
+.hamburger .menu-icon-open{opacity:1;transform:rotate(0) scale(1)}
+.hamburger .menu-icon-close{opacity:0;transform:rotate(-90deg) scale(.72)}
+.nav.active .hamburger .menu-icon-open{opacity:0;transform:rotate(90deg) scale(.72)}
+.nav.active .hamburger .menu-icon-close{opacity:1;transform:rotate(0) scale(1)}
+.nav-list{display:flex!important;flex-direction:column!important;gap:4px!important;padding:8px!important;width:248px!important;min-width:248px!important;max-width:min(248px,calc(100vw - 28px))!important;border-radius:17px!important;background:rgba(19,31,51,.96)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 18px 44px rgba(0,12,34,.3)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.nav-list li{width:100%!important}
+.nav-list a{display:flex!important;align-items:center!important;gap:15px!important;min-height:62px!important;padding:0 17px!important;border-radius:11px!important;color:#f7f9fc!important;font-size:16px!important;font-weight:600!important;letter-spacing:0!important;text-decoration:none!important;transform:none!important}
+.nav-list a svg{display:block!important;flex:0 0 24px!important;width:24px!important;height:24px!important;stroke:currentColor!important}
+.nav-list a span{display:block!important;line-height:1.2}
+.nav-list a[aria-current="page"]{background:#0866e9!important;color:#fff!important}
+.nav-list a:hover,.nav-list a:focus-visible{background:rgba(8,102,233,.72)!important;color:#fff!important;transform:translateX(2px)!important}
+.nav-list a[aria-current="page"]:hover{background:#0874ff!important}
+.nav .nav-list{clip-path:circle(0 at calc(100% - 25px) 25px)!important;opacity:0!important;visibility:hidden!important;transform:translateY(-8px) scale(.96)!important;transition:clip-path .52s cubic-bezier(.22,.85,.2,1),opacity .25s ease,transform .42s cubic-bezier(.2,.85,.25,1),visibility .52s!important}
+.nav.active .nav-list{clip-path:circle(180% at calc(100% - 25px) 25px)!important;opacity:1!important;visibility:visible!important;transform:translateY(0) scale(1)!important}
+.nav-list li{opacity:0!important;transform:translateX(12px)!important;transition:opacity .28s ease,transform .38s cubic-bezier(.18,1,.28,1)!important}
+.nav.active .nav-list li{opacity:1!important;transform:translateX(0)!important}
+.nav.active .nav-list li:nth-child(1){transition-delay:.08s!important}
+.nav.active .nav-list li:nth-child(2){transition-delay:.15s!important}
+.nav.active .nav-list li:nth-child(3){transition-delay:.22s!important}
+@media(max-width:700px){.nav-list{width:min(230px,calc(100vw - 24px))!important;min-width:0!important;max-width:230px!important}.nav-list a{min-height:58px!important;padding:0 15px!important}.hamburger .menu-icon{width:23px;height:23px}}
+@media(prefers-reduced-motion:reduce){.hamburger .menu-icon,.nav-list,.nav-list li,.nav-list a{transition:none!important}.nav .nav-list{clip-path:none!important}}
