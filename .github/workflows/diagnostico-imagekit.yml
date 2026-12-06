@@ -68,9 +68,12 @@ jobs:
                 console.log("DETAILS | " + name + " | ERRO | " + error.message);
               }
 
+              const baseUrl = file.url.split("?")[0];
               for (const [label, url] of [
                 ["URL_API", file.url],
-                ["SEM_QUERY", file.url.split("?")[0]]
+                ["SEM_QUERY", baseUrl],
+                ["REDIMENSIONADA_2000", baseUrl + "?tr=w-2000,q-80"],
+                ["REDIMENSIONADA_1200", baseUrl + "?tr=w-1200,q-75"]
               ]) {
                 try {
                   const response = await fetch(url, { method: "GET" });
