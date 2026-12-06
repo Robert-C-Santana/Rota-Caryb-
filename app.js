@@ -1,40 +1,44 @@
 (() => {
-  // Aceita somente fotografias locais do próprio acervo; descarta URLs externas
-  // ou caminhos inesperados caso o catálogo seja alterado indevidamente.
+  "use strict";
+
+  const allowedPhoto = (photo) => {
+    if (!photo || typeof photo.src !== "string") return false;
+    try {
+      const url = new URL(photo.src, window.location.href);
+      return (
+        (url.origin === window.location.origin &&
+          url.pathname.startsWith("/Rota-Caryb-/assets/photos/")) ||
+        (url.origin === "https://ik.imagekit.io" &&
+          (url.pathname.startsWith("/n9kagb4pl/Rota%20Caryb%C3%A9/") ||
+            url.pathname.startsWith("/n9kagb4pl/Rota-Carybe-Otimizadas/")))
+      ) && /\.(?:jpe?g|png|webp)$/i.test(url.pathname);
+    } catch {
+      return false;
+    }
+  };
+
   const photos = Array.isArray(window.ROTA_PHOTOS)
-    ? window.ROTA_PHOTOS.filter((photo) => {
-        if (!photo || typeof photo.src !== "string") return false;
-        try {
-          const url = new URL(photo.src, window.location.href);
-          return (
-            (url.origin === window.location.origin
-              && url.pathname.startsWith("/Rota-Caryb-/assets/photos/"))
-            || (url.origin === "https://ik.imagekit.io"
-              && (
-                url.pathname.startsWith("/n9kagb4pl/Rota%20Caryb%C3%A9/")
-                || url.pathname.startsWith("/n9kagb4pl/Rota-Carybe-Otimizadas/")
-              ))
-          ) && /\.(?:jpe?g|png|webp)$/i.test(url.pathname);
-        } catch {
-          return false;
-        }
-      })
+    ? window.ROTA_PHOTOS.filter(allowedPhoto)
     : [];
+
   const grid = document.getElementById("grid");
   const status = document.getElementById("status");
   const moreButton = document.getElementById("load-more");
   const moreLabel = document.getElementById("load-more-label");
   const dialog = document.getElementById("lightbox");
   const largeImage = document.getElementById("large-image");
-  const INITIAL = 18;
-  const BATCH = 15;
-  let shown = 0;
-  let active = 0;
-  let touchStart = null;
-  let openingAnimation = null;
+  const photoCaption = document.getElementById("photo-caption");
+  const photoCount = document.getElementById("photo-count");
+  const shareButton = document.getElementById("share");
+  const collage = document.getElementById("story-collage");
 
-  // Entrega versões responsivas pelo ImageKit: miniaturas leves na grade
-  // e uma versão maior somente quando a fotografia é aberta.
+  const INITIAL_BATCH = 18;
+  const NEXT_BATCH = 15;
+  let shown = 0;
+  let activeIndex = 0;
+  let touchStartX = null;
+  let scrollFrame = 0;
+
   function imageKitVariant(source, width, quality) {
     const url = new URL(source, window.location.href);
     if (url.origin !== "https://ik.imagekit.io" || !url.pathname.startsWith("/n9kagb4pl/")) {
@@ -47,6 +51,187 @@
     return url.href;
   }
 
+  function addImageFallback(image, source, card) {
+    image.addEventListener("error", () => {
+      if (!image.dataset.originalRetry) {
+        image.dataset.originalRetry = "1";
+        try {
+          const retryUrl = new URL(source);
+          retryUrl.searchParams.delete("updatedAt");
+          if (retryUrl.href !== image.src) {
+            image.srcset = "";
+            image.src = retryUrl.href;
+            return;
+          }
+        } catch {}
+      }
+      card.classList.add("image-error");
+      image.remove();
+    }, { once: false });
+  }
+
+  const revealObserver = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px 70px 0px" })
+    : null;
+
+  function makeResponsiveImage(photo, index, sizes) {
+    const image = document.createElement("img");
+    image.alt = photo.alt || "Fotografia da viagem Rota Carybé";
+    image.referrerPolicy = "strict-origin-when-cross-origin";
+    image.loading = index < 3 ? "eager" : "lazy";
+    image.fetchPriority = index === 0 ? "high" : "auto";
+    image.decoding = "async";
+    image.draggable = false;
+    image.sizes = sizes;
+    image.srcset = [
+      imageKitVariant(photo.src, 420, 72) + " 420w",
+      imageKitVariant(photo.src, 760, 76) + " 760w",
+      imageKitVariant(photo.src, 1200, 80) + " 1200w"
+    ].join(", ");
+    image.src = imageKitVariant(photo.src, index < 3 ? 760 : 600, 76);
+    return image;
+  }
+
+  function addPhoto(photo, index) {
+    const card = document.createElement("article");
+    card.className = "photo-card";
+    card.style.setProperty("--reveal-delay", Math.min(index % NEXT_BATCH, 7) * 28 + "ms");
+
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "photo-open";
+    open.setAttribute("aria-label", "Abrir fotografia " + (index + 1) + " de " + photos.length);
+
+    const figure = document.createElement("figure");
+    const image = makeResponsiveImage(photo, index, "(max-width: 640px) 50vw, 25vw");
+    addImageFallback(image, photo.src, card);
+
+    figure.append(image);
+    open.append(figure);
+    open.addEventListener("click", () => openPhoto(index));
+    card.append(open);
+    grid.append(card);
+
+    if (revealObserver) revealObserver.observe(card);
+    else card.classList.add("is-visible");
+  }
+
+  function renderMore(amount) {
+    const end = Math.min(shown + amount, photos.length);
+    for (let i = shown; i < end; i += 1) addPhoto(photos[i], i);
+    shown = end;
+
+    const remaining = photos.length - shown;
+    moreButton.hidden = remaining <= 0;
+    if (moreLabel && remaining > 0) {
+      moreLabel.textContent = "Mostrar mais fotografias";
+    }
+  }
+
+  function setImage(index) {
+    activeIndex = (index + photos.length) % photos.length;
+    const photo = photos[activeIndex];
+
+    largeImage.classList.remove("photo-changing");
+    largeImage.referrerPolicy = "strict-origin-when-cross-origin";
+    largeImage.src = imageKitVariant(photo.src, 2200, 86);
+    largeImage.alt = photo.alt || "Fotografia da viagem Rota Carybé";
+    photoCaption.textContent = photo.caption || "Rota Carybé · Salvador, Bahia";
+    photoCount.textContent = String(activeIndex + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
+
+    void largeImage.offsetWidth;
+    largeImage.classList.add("photo-changing");
+  }
+
+  function openPhoto(index) {
+    if (!photos.length) return;
+    setImage(index);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  function closePhoto() {
+    if (dialog.open) dialog.close();
+  }
+
+  function changePhoto(direction) {
+    setImage(activeIndex + direction);
+  }
+
+  async function shareCurrentPhoto() {
+    const photo = photos[activeIndex];
+    if (!photo) return;
+
+    const shareData = {
+      title: "Rota Carybé",
+      text: "Um registro da viagem Rota Carybé.",
+      url: photo.src
+    };
+
+    try {
+      if (navigator.share && navigator.canShare?.(shareData) !== false) {
+        await navigator.share(shareData);
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(photo.src);
+        photoCaption.textContent = "Link da fotografia copiado.";
+      } else {
+        photoCaption.textContent = "Compartilhamento não disponível neste navegador.";
+      }
+    } catch (error) {
+      if (error && error.name !== "AbortError") {
+        photoCaption.textContent = "Não foi possível compartilhar esta fotografia.";
+      }
+    }
+  }
+
+  function addStoryCollage() {
+    if (!collage || !photos.length) return;
+
+    const picks = [4, 13, 27, 46, 72].map((n) => photos[Math.min(n, photos.length - 1)]);
+    picks.forEach((photo, index) => {
+      const figure = document.createElement("figure");
+      figure.className = "collage-piece";
+      figure.style.setProperty("--piece-index", index);
+      const image = makeResponsiveImage(photo, index + 1, "(max-width: 640px) 35vw, 20vw");
+      image.alt = "Registro da viagem Rota Carybé";
+      image.loading = "lazy";
+      image.fetchPriority = "low";
+      addImageFallback(image, photo.src, figure);
+      figure.append(image);
+      collage.append(figure);
+      if (revealObserver) revealObserver.observe(figure);
+      else figure.classList.add("is-visible");
+    });
+  }
+
+  function updateCollageMotion() {
+    if (!collage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = collage.getBoundingClientRect();
+    const viewport = window.innerHeight || 1;
+    if (rect.bottom < -100 || rect.top > viewport + 100) return;
+
+    const centerOffset = (rect.top + rect.height / 2 - viewport / 2) / viewport;
+    collage.querySelectorAll(".collage-piece").forEach((piece, index) => {
+      const speed = (index % 2 === 0 ? 1 : -1) * (5 + index * 1.6);
+      piece.style.setProperty("--collage-shift", (centerOffset * speed).toFixed(2) + "px");
+    });
+  }
+
+  function onScroll() {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      updateCollageMotion();
+      scrollFrame = 0;
+    });
+  }
+
+  if (!grid || !moreButton || !dialog || !largeImage) return;
+
   if (!photos.length) {
     status.hidden = false;
     status.textContent = "Não foi possível carregar as fotografias. Atualize a página em alguns instantes.";
@@ -54,160 +239,56 @@
     return;
   }
 
-  const revealObserver = "IntersectionObserver" in window
-    ? new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      }), { threshold: 0.08, rootMargin: "0px 0px 55px 0px" })
-    : null;
-
-  function addPhoto(photo, index) {
-    const card = document.createElement("article");
-    card.className = "photo-card reveal-card";
-    card.style.setProperty("--reveal-delay", Math.min(index % BATCH, 8) * 35 + "ms");
-    const open = document.createElement("button");
-    open.type = "button";
-    open.className = "photo-open";
-    open.setAttribute("aria-label", "Ampliar fotografia " + (index + 1));
-    const figure = document.createElement("figure");
-    const image = document.createElement("img");
-    image.referrerPolicy = "strict-origin-when-cross-origin";
-    image.alt = photo.alt || "Fotografia da viagem Rota Carybé";
-    image.loading = index < 2 ? "eager" : "lazy";
-    image.fetchPriority = index === 0 ? "high" : "low";
-    image.decoding = "async";
-    image.sizes = "(max-width: 760px) 50vw, 33vw";
-    image.srcset = [
-      imageKitVariant(photo.src, 420, 70) + " 420w",
-      imageKitVariant(photo.src, 720, 75) + " 720w",
-      imageKitVariant(photo.src, 1100, 78) + " 1100w"
-    ].join(", ");
-    image.src = imageKitVariant(photo.src, 720, 75);
-    image.draggable = false;
-    image.addEventListener("error", () => {
-      // Segunda tentativa sem o parâmetro de versão gerado pelo ImageKit.
-      // Evita falhas causadas por URL antiga em cache ou metadado de atualização.
-      if (!image.dataset.retryWithoutUpdatedAt) {
-        image.dataset.retryWithoutUpdatedAt = "1";
-        try {
-          const retryUrl = new URL(photo.src);
-          retryUrl.searchParams.delete("updatedAt");
-          if (retryUrl.href !== image.src) {
-            image.src = retryUrl.href;
-            return;
-          }
-        } catch {}
-      }
-      card.classList.add("image-error");
-    });
-    figure.append(image);
-    open.append(figure);
-    open.addEventListener("click", () => openPhoto(index, image));
-    card.append(open);
-    grid.append(card);
-    if (revealObserver) revealObserver.observe(card);
-    else card.classList.add("is-visible");
-  }
-
-  function renderMore(amount) {
-    const end = Math.min(shown + amount, photos.length);
-    for (let i = shown; i < end; i++) addPhoto(photos[i], i);
-    shown = end;
-    const remaining = photos.length - shown;
-    moreButton.hidden = remaining <= 0;
-    if (moreLabel && remaining > 0) moreLabel.textContent = "Mostrar mais fotografias";
-  }
-
   moreButton.addEventListener("click", () => {
-    if (moreButton.disabled) return;
+    if (moreButton.disabled || shown >= photos.length) return;
     moreButton.disabled = true;
     moreButton.classList.add("is-loading");
     if (moreLabel) moreLabel.textContent = "Carregando fotografias...";
     window.setTimeout(() => {
-      renderMore(BATCH);
+      renderMore(NEXT_BATCH);
       moreButton.disabled = false;
       moreButton.classList.remove("is-loading");
-    }, 420);
+    }, 180);
   });
 
-  function targetRect(image) {
-    const ratio = (image.naturalWidth || 4) / (image.naturalHeight || 3);
-    const maxWidth = Math.max(180, window.innerWidth - (window.innerWidth <= 760 ? 104 : 190));
-    const maxHeight = Math.max(180, window.innerHeight - 112);
-    let width = maxWidth;
-    let height = width / ratio;
-    if (height > maxHeight) { height = maxHeight; width = height * ratio; }
-    return { left:(window.innerWidth-width)/2, top:(window.innerHeight-height)/2, width, height };
-  }
+  document.getElementById("close")?.addEventListener("click", closePhoto);
+  document.getElementById("prev")?.addEventListener("click", () => changePhoto(-1));
+  document.getElementById("next")?.addEventListener("click", () => changePhoto(1));
+  shareButton?.addEventListener("click", shareCurrentPhoto);
 
-  function animateFromTile(sourceImage) {
-    const start = sourceImage.getBoundingClientRect();
-    const finish = targetRect(sourceImage);
-    const clone = sourceImage.cloneNode();
-    Object.assign(clone.style, {
-      position:"fixed", zIndex:"1001", left:start.left+"px", top:start.top+"px",
-      width:start.width+"px", height:start.height+"px", objectFit:"contain",
-      margin:"0", pointerEvents:"none", userSelect:"none", borderRadius:"3px"
-    });
-    document.body.append(clone);
-    openingAnimation = clone.animate([
-      { left:start.left+"px", top:start.top+"px", width:start.width+"px", height:start.height+"px", opacity:1 },
-      { left:finish.left+"px", top:finish.top+"px", width:finish.width+"px", height:finish.height+"px", opacity:1 }
-    ], { duration:430, easing:"cubic-bezier(.2,.75,.25,1)" });
-    openingAnimation.onfinish = () => { clone.remove(); openingAnimation = null; };
-    openingAnimation.oncancel = () => clone.remove();
-  }
-
-  function openPhoto(index, sourceImage) {
-    active = (index + photos.length) % photos.length;
-    const photo = photos[active];
-    largeImage.classList.remove("photo-changing");
-    largeImage.referrerPolicy = "strict-origin-when-cross-origin";
-    largeImage.src = imageKitVariant(photo.src, 2000, 84);
-    largeImage.alt = photo.alt || "Fotografia da viagem Rota Carybé";
-    if (!dialog.open) {
-      dialog.showModal();
-      if (sourceImage && sourceImage.complete) animateFromTile(sourceImage);
-    } else {
-      void largeImage.offsetWidth;
-      largeImage.classList.add("photo-changing");
-    }
-  }
-
-  function changePhoto(direction) { openPhoto(active + direction); }
-  function closePhoto() {
-    if (openingAnimation) openingAnimation.cancel();
-    if (dialog.open) dialog.close();
-  }
-  document.getElementById("close").addEventListener("click", closePhoto);
-  document.getElementById("prev").addEventListener("click", () => changePhoto(-1));
-  document.getElementById("next").addEventListener("click", () => changePhoto(1));
   largeImage.addEventListener("click", closePhoto);
-  dialog.addEventListener("click", event => { if (event.target === dialog) closePhoto(); });
-  document.addEventListener("keydown", event => {
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) closePhoto();
+  });
+  dialog.addEventListener("touchstart", (event) => {
+    touchStartX = event.changedTouches[0]?.clientX ?? null;
+  }, { passive: true });
+  dialog.addEventListener("touchend", (event) => {
+    if (touchStartX === null) return;
+    const endX = event.changedTouches[0]?.clientX ?? touchStartX;
+    const distance = endX - touchStartX;
+    if (Math.abs(distance) > 55) changePhoto(distance < 0 ? 1 : -1);
+    touchStartX = null;
+  }, { passive: true });
+
+  document.addEventListener("keydown", (event) => {
     if (!dialog.open) return;
     if (event.key === "ArrowLeft") changePhoto(-1);
     if (event.key === "ArrowRight") changePhoto(1);
   });
-  dialog.addEventListener("touchstart", event => { touchStart = event.changedTouches[0].clientX; }, { passive:true });
-  dialog.addEventListener("touchend", event => {
-    if (touchStart === null) return;
-    const distance = event.changedTouches[0].clientX - touchStart;
-    if (Math.abs(distance) > 55) changePhoto(distance < 0 ? 1 : -1);
-    touchStart = null;
-  }, { passive:true });
 
-  document.addEventListener("contextmenu", event => {
-    if (event.target.closest(".photo-card, .lightbox-figure")) event.preventDefault();
+  document.addEventListener("contextmenu", (event) => {
+    if (event.target.closest(".photo-card, .lightbox-figure, .collage-piece")) {
+      event.preventDefault();
+    }
   });
-  document.addEventListener("dragstart", event => {
+  document.addEventListener("dragstart", (event) => {
     if (event.target.matches("img")) event.preventDefault();
   });
-  document.addEventListener("selectstart", event => {
-    if (event.target.closest(".photo-card, .lightbox-figure")) event.preventDefault();
-  });
 
-  renderMore(INITIAL);
+  addStoryCollage();
+  renderMore(INITIAL_BATCH);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  updateCollageMotion();
 })();
