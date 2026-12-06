@@ -31,3 +31,9 @@ A demonstração reutiliza:
 A página usa Content Security Policy via meta tag, valida URLs do catálogo contra o domínio e caminhos esperados do ImageKit, evita scripts inline, não usa dependências JavaScript externas e não incorpora iframes. A política em meta tag é uma camada de defesa no navegador, não substitui cabeçalhos HTTP no servidor.
 
 A prévia é servida por um proxy/CDN de terceiros para fins de teste. Não é a hospedagem final nem tem garantia de disponibilidade. Não coloque segredos ou dados pessoais nesta pasta.
+
+## Abrir a demonstração no celular ou computador
+
+Prévia temporária: https://raw.githack.com/Robert-C-Santana/Rota-Caryb-/preview-ux-ui/preview/index.html
+
+O serviço de pré-visualização pode apresentar uma confirmação inicial antes de exibir páginas HTML. Confirme que deseja abrir o arquivo do repositório para continuar.
