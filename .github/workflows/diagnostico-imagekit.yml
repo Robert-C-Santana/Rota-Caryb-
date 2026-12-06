@@ -16,6 +16,7 @@ jobs:
         run: |
           node <<'NODE'
           const names = [
+            "20261128_104202.jpg",
             "20261128_104939.jpg",
             "20261128_111229.jpg",
             "20261128_111637.jpg",
@@ -61,9 +62,14 @@ jobs:
                 ["SEM_QUERY", file.url.split("?")[0]]
               ]) {
                 try {
-                  const response = await fetch(url, { method: "GET", headers: { Range: "bytes=0-0" } });
-                  console.log("HTTP | " + name + " | " + label + " | " + response.status + " | " + response.headers.get("content-type"));
-                  await response.body?.cancel();
+                  const response = await fetch(url, { method: "GET" });
+                  let detail = "";
+                  if (!response.ok) {
+                    detail = (await response.text()).slice(0, 500).replace(/\\s+/g, " ");
+                  } else {
+                    await response.body?.cancel();
+                  }
+                  console.log("HTTP | " + name + " | " + label + " | " + response.status + " | " + response.headers.get("content-type") + (detail ? " | " + detail : ""));
                 } catch (error) {
                   console.log("HTTP | " + name + " | " + label + " | ERRO | " + error.message);
                 }
