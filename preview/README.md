@@ -34,7 +34,7 @@ A prévia é servida por um proxy/CDN de terceiros para fins de teste. Não é a
 
 ## Abrir a demonstração no celular ou computador
 
-Prévia temporária: https://raw.githack.com/Robert-C-Santana/Rota-Caryb-/preview-ux-ui/preview/index.html
+Prévia temporária: https://raw.githack.com/Robert-C-Santana/Rota-Caryb-/preview-ux-ui/preview/index.html?rev=7
 
 O serviço de pré-visualização pode apresentar uma confirmação inicial antes de exibir páginas HTML. Confirme que deseja abrir o arquivo do repositório para continuar.
 
@@ -59,9 +59,16 @@ A página foi reordenada para refletir o fluxo visual solicitado:
 
 O cabeçalho usa três âncoras ópticas independentes: marca à esquerda, Menu exatamente no centro e paleta à direita. Depois da saída do banner, a marca/Menu dão lugar aos dois controles circulares.
 
-Prévia atualizada: https://raw.githack.com/Robert-C-Santana/Rota-Caryb-/preview-ux-ui/preview/index.html?rev=4
+Prévia atualizada: https://raw.githack.com/Robert-C-Santana/Rota-Caryb-/preview-ux-ui/preview/index.html?rev=7
 
 Os banners são reutilizados diretamente da raiz do projeto. O catálogo de 249 imagens permanece vindo de `assets/photos.js`. Os vídeos continuam como espaços demonstrativos porque nenhum arquivo de vídeo original foi incluído no repositório.
 
 
 Validation selector adjusted for viewer action group.
+
+
+## Revisão visual 4
+
+A prévia agora usa os banners originais por URL absoluta do GitHub Raw, CSP atualizado para esse host, uma folha CSS consolidada (sem as sobrescritas conflitantes), tema claro como padrão, cartões horizontais menores com inclinação dinâmica e controles do visualizador organizados em uma linha sem sobreposição.
+
+A versão oficial continua independente; somente esta branch recebe o redesign experimental.
