@@ -41,6 +41,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offse
 }
 .site-header.header-on-dark{color:#fffaf1}
 .site-header.header-on-light{color:#27251f}
+body[data-theme="night"] .site-header.header-on-light{color:#fffaf1}
 .brand{
   flex:0 0 auto;color:inherit;text-decoration:none;
   font-family:"Fredoka",sans-serif;font-size:clamp(23px,2.8vw,39px);
