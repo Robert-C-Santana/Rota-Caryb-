@@ -144,12 +144,13 @@ const track = $("#moment-track");
 const momentCards = $$(".moment-card", track);
 const updateMomentRotation = () => {
   const centre = track.scrollLeft + track.clientWidth / 2;
-  momentCards.forEach((card) => {
+  momentCards.forEach((card, index) => {
     const cardCentre = card.offsetLeft + card.offsetWidth / 2;
     const relative = (cardCentre - centre) / Math.max(1, track.clientWidth);
-    const angle = Math.max(-7, Math.min(7, relative * 12));
-    card.style.setProperty("--carousel-angle", angle.toFixed(2) + "deg");
-    card.style.setProperty("--carousel-y", Math.max(-8, Math.min(8, relative * -14)).toFixed(2) + "deg");
+    const baseTilt = index % 2 === 0 ? -6 : 7;
+    const tilt = Math.max(-9, Math.min(9, baseTilt + relative * 1.8));
+    card.style.setProperty("--card-tilt", tilt.toFixed(2) + "deg");
+    card.style.setProperty("--carousel-y", Math.max(-7, Math.min(7, relative * -10)).toFixed(2) + "deg");
     card.classList.toggle("is-near", Math.abs(relative) < .48);
   });
 };
