@@ -3,35 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#063d8d">
+  <meta name="theme-color" content="#ffdc4e">
   <meta name="description" content="Política de uso e reprodução de imagens do projeto Rota Carybé.">
-  <title>Política de Uso de Imagens | Rota Carybé</title>
-  <link rel="stylesheet" href="pages.css?v=5">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://ik.imagekit.io data: blob:; connect-src 'self'; frame-src 'none'; form-action 'self'; upgrade-insecure-requests">
+  <title>Política de Uso e Reprodução de Imagens | Rota Carybé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="page-transition.css?v=2">
+  <script defer src="menu-dropdown.js?v=16"></script>
   <script defer src="protecao.js?v=1"></script>
-  <link rel="stylesheet" href="page-transition.css?v=1">
-  <script defer src="page-transition.js?v=1"></script>
+  <script defer src="page-transition.js?v=2"></script>
 </head>
-<body class="info-page policy-page">
-  <header class="info-header">
-    <span class="institution-label reveal">IF BAIANO – CAMPUS SANTA INÊS</span>
-  </header>
-  <main class="info-main">
-    <h1 class="reveal">Política de Uso e <em>Reprodução de Imagens</em></h1>
-    <p class="info-lead reveal">Conheça a origem do acervo e as orientações para utilização dos registros.</p>
-    <article class="policy-content">
-      <section class="policy-block reveal"><h2>Sobre o acervo fotográfico</h2><p>O Rota Carybé reúne registros fotográficos produzidos durante a viagem técnica da turma 2H, do Instituto Federal Baiano – Campus Santa Inês.</p><p>O acervo foi organizado com o propósito de documentar e preservar momentos, lugares, atividades e experiências vivenciadas pelos estudantes durante o percurso.</p></section>
-      <section class="policy-block reveal"><h2>Finalidade de utilização</h2><p>As fotografias e demais conteúdos visuais disponibilizados neste site possuem finalidade educacional, cultural e documental. Sua publicação busca compartilhar a experiência da viagem e valorizar os espaços históricos, artísticos e culturais visitados.</p><p>O projeto não possui finalidade comercial.</p></section>
-      <section class="policy-block reveal"><h2>Direitos autorais e reprodução</h2><p>As fotografias devem ter sua autoria e origem respeitadas. A publicação neste site não representa autorização automática para reprodução, edição, redistribuição ou utilização comercial por terceiros.</p><p>Qualquer reutilização deverá observar os direitos autorais aplicáveis e, quando necessário, contar com a autorização dos respectivos titulares.</p></section>
-      <section class="policy-block reveal"><h2>Privacidade e direito de imagem</h2><p>O projeto busca respeitar a privacidade, a dignidade e o direito de imagem das pessoas retratadas.</p><p>Caso alguma pessoa identificada nas fotografias deseje solicitar esclarecimentos, correção ou remoção de determinado registro, poderá entrar em contato com os responsáveis pelo projeto.</p></section>
-      <section class="policy-block reveal"><h2>Considerações finais</h2><p>A preservação do acervo fotográfico representa uma forma de valorizar a memória da viagem e compartilhar os conhecimentos construídos durante essa experiência.</p><p>O respeito à autoria, à privacidade e aos direitos de imagem é fundamental para a manutenção e a divulgação responsável deste espaço.</p></section>
-    </article>
+<body class="info-page ">
+  
+<header class="site-header">
+  <a class="brand-mark" href="index.html#inicio" aria-label="Rota Carybé — início">
+    <span class="brand-name">ROTA CARYBÉ</span><span class="brand-spark" aria-hidden="true">✳</span>
+  </a>
+  <div class="header-actions">
+    <button class="menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+      <span>Menu</span><svg class="menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <button class="theme-button" id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Alternar tema">
+      <svg class="moon-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M25.5 20.8A12.4 12.4 0 0 1 11.2 6.5 12.7 12.7 0 1 0 25.5 20.8Z"/><path class="moon-eye" d="M12.5 14.2h.1m5 2.3h.1"/></svg>
+    </button>
+  </div>
+  <section class="menu-panel" id="site-menu" aria-hidden="true">
+    <div class="menu-panel-top"><p class="menu-kicker">Explore a Rota Carybé</p><button class="menu-close" id="menu-close" type="button" aria-label="Fechar menu">×</button></div>
+    <nav class="menu-links" aria-label="Navegação do site">
+      <a href="index.html#inicio"><span class="menu-shape shape-yellow" aria-hidden="true"></span>Início</a>
+      <a href="index.html#experiencia"><span class="menu-shape shape-coral" aria-hidden="true"></span>A experiência</a>
+      <a href="index.html#galeria"><span class="menu-shape shape-mint" aria-hidden="true"></span>Galeria</a>
+      <a href="sobre-o-projeto.html"><span class="menu-shape shape-iris" aria-hidden="true"></span>Sobre o projeto</a>
+    </nav>
+    <div class="menu-card-grid">
+      <a class="menu-card menu-card-yellow" href="index.html#galeria"><span class="menu-card-label">Memória visual</span><strong>249 registros da viagem</strong><span class="menu-card-cta">Explorar fotografias <b>↗</b></span></a>
+      <a class="menu-card menu-card-blue" href="sobre-o-projeto.html"><span class="menu-card-label">Conheça a proposta</span><strong>A arte como caminho para o conhecimento.</strong><span class="menu-card-cta">Sobre o projeto <b>↗</b></span></a>
+      <a class="menu-card menu-card-violet" href="index.html#experiencia"><span class="menu-card-label">Rota Carybé</span><strong>Lugares, encontros e novas perspectivas.</strong><span class="menu-card-cta">Ver a experiência <b>↗</b></span></a>
+      <a class="menu-card menu-card-coral" href="agradecimentos.html"><span class="menu-card-label">Feito em conjunto</span><strong>Uma jornada construída por muitas pessoas.</strong><span class="menu-card-cta">Agradecimentos <b>↗</b></span></a>
+    </div>
+    <div class="menu-panel-bottom"><span>IF Baiano · Campus Santa Inês</span><a href="politica-de-imagens.html">Política de imagens</a></div>
+  </section>
+</header>
+  <main id="inicio" class="info-main">
+    
+  <p class="eyebrow reveal"><span class="eyebrow-shape shape-mint"></span>TRANSPARÊNCIA E RESPEITO</p>
+  <h1 class="reveal">Política de uso e <em>reprodução de imagens.</em></h1>
+  <p class="info-lead reveal">Conheça a origem do acervo e as orientações para utilização dos registros.</p>
+  <article class="policy-content">
+    <section class="policy-block reveal"><h2>Sobre o acervo fotográfico</h2><p>O Rota Carybé reúne registros fotográficos produzidos durante a viagem técnica da turma 2H, do Instituto Federal Baiano – Campus Santa Inês.</p><p>O acervo foi organizado com o propósito de documentar e preservar momentos, lugares, atividades e experiências vivenciadas pelos estudantes durante o percurso.</p></section>
+    <section class="policy-block reveal"><h2>Finalidade de utilização</h2><p>As fotografias e demais conteúdos visuais disponibilizados neste site possuem finalidade educacional, cultural e documental. Sua publicação busca compartilhar a experiência da viagem e valorizar os espaços históricos, artísticos e culturais visitados.</p><p>O projeto não possui finalidade comercial.</p></section>
+    <section class="policy-block reveal"><h2>Direitos autorais e reprodução</h2><p>As fotografias devem ter sua autoria e origem respeitadas. A publicação neste site não representa autorização automática para reprodução, edição, redistribuição ou utilização comercial por terceiros.</p><p>Qualquer reutilização deverá observar os direitos autorais aplicáveis e, quando necessário, contar com a autorização dos respectivos titulares.</p></section>
+    <section class="policy-block reveal"><h2>Privacidade e direito de imagem</h2><p>O projeto busca respeitar a privacidade, a dignidade e o direito de imagem das pessoas retratadas.</p><p>Caso alguma pessoa identificada nas fotografias deseje solicitar esclarecimentos, correção ou remoção de determinado registro, poderá entrar em contato com os responsáveis pelo projeto.</p></section>
+    <section class="policy-block reveal"><h2>Considerações finais</h2><p>A preservação do acervo fotográfico representa uma forma de valorizar a memória da viagem e compartilhar os conhecimentos construídos durante essa experiência.</p><p>O respeito à autoria, à privacidade e aos direitos de imagem é fundamental para a manutenção e a divulgação responsável deste espaço.</p></section>
+  </article>
   </main>
   <footer class="info-footer">
-    <span>Desenvolvido para fins estudantis <span class="bahia-hearts" aria-label="branco, azul e vermelho">🤍💙❤️</span></span>
-    <small>© 2026 – Rota Carybé</small>
+    <a class="footer-brand" href="index.html#inicio">ROTA CARYBÉ <span>✳</span></a>
+    <span>IF Baiano · Campus Santa Inês</span>
+    <small>Desenvolvido para fins estudantis · © 2026</small>
   </footer>
-  <script src="pages.js"></script>
 </body>
 </html>
