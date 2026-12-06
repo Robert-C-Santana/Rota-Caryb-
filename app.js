@@ -63,7 +63,22 @@
     image.decoding = "async";
     image.src = photo.src;
     image.draggable = false;
-    image.addEventListener("error", () => card.classList.add("image-error"), { once: true });
+    image.addEventListener("error", () => {
+      // Segunda tentativa sem o parâmetro de versão gerado pelo ImageKit.
+      // Evita falhas causadas por URL antiga em cache ou metadado de atualização.
+      if (!image.dataset.retryWithoutUpdatedAt) {
+        image.dataset.retryWithoutUpdatedAt = "1";
+        try {
+          const retryUrl = new URL(photo.src);
+          retryUrl.searchParams.delete("updatedAt");
+          if (retryUrl.href !== image.src) {
+            image.src = retryUrl.href;
+            return;
+          }
+        } catch {}
+      }
+      card.classList.add("image-error");
+    });
     figure.append(image);
     open.append(figure);
     open.addEventListener("click", () => openPhoto(index, image));
