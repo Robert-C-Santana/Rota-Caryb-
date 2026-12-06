@@ -61,7 +61,7 @@
     image.loading = index < 3 ? "eager" : "lazy";
     if (index === 0) image.fetchPriority = "high";
     image.decoding = "async";
-    image.referrerPolicy = "no-referrer";
+    image.referrerPolicy = "strict-origin-when-cross-origin";
     image.draggable = false;
     image.addEventListener("error", () => card.classList.add("image-error"), { once: true });
     figure.append(image);
@@ -126,7 +126,7 @@
     active = (index + photos.length) % photos.length;
     const photo = photos[active];
     largeImage.classList.remove("photo-changing");
-    largeImage.referrerPolicy = "no-referrer";
+    largeImage.referrerPolicy = "strict-origin-when-cross-origin";
     largeImage.src = photo.src;
     largeImage.alt = photo.alt || "Fotografia da viagem Rota Carybé";
     if (!dialog.open) {
