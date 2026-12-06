@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://ik.imagekit.io data:; media-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://ik.imagekit.io https://raw.githubusercontent.com data:; media-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#f3c84d">
   <meta name="description" content="Rota Carybé — uma experiência de arte, história e cultura em Salvador, Bahia.">
@@ -72,9 +72,9 @@
   <main id="topo">
     <section class="hero" id="hero" data-header-tone="light" aria-label="Apresentação da Rota Carybé">
       <picture class="hero-picture">
-        <source media="(max-width: 700px)" srcset="../file_0000000098dc820e9a42ae6792f499f4.png?v=5">
-        <source media="(hover: none) and (pointer: coarse)" srcset="../file_0000000098dc820e9a42ae6792f499f4.png?v=5">
-        <img src="../rota-carybe-desktop.png?v=3" alt="Banner Rota Carybé — uma viagem pela Bahia" fetchpriority="high">
+        <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/Robert-C-Santana/Rota-Caryb-/main/file_0000000098dc820e9a42ae6792f499f4.png?v=6">
+        <source media="(hover: none) and (pointer: coarse)" srcset="https://raw.githubusercontent.com/Robert-C-Santana/Rota-Caryb-/main/file_0000000098dc820e9a42ae6792f499f4.png?v=6">
+        <img src="https://raw.githubusercontent.com/Robert-C-Santana/Rota-Caryb-/main/rota-carybe-desktop.png?v=6" alt="Banner Rota Carybé — uma viagem pela Bahia" fetchpriority="high">
       </picture>
       <a class="hero-arrow" href="#abertura" aria-label="Descer para conhecer a viagem"><span>↓</span></a>
     </section>
@@ -94,7 +94,7 @@
         <div class="transition-caption"><span>ROTA CARYBÉ</span><span>DESLIZE PARA CONTINUAR</span></div>
       </section>
 
-      <section class="moments-section dark-surface section-anchor" id="momentos" data-header-tone="dark">
+      <section class="moments-section section-anchor" id="momentos" data-header-tone="light">
         <div class="moments-arrow reveal" aria-hidden="true">↓</div>
         <div class="moments-heading reveal">
           <span class="section-eyebrow">EXPERIÊNCIAS</span>
@@ -104,22 +104,22 @@
           <div class="moment-rail" id="moment-track" tabindex="0" aria-label="Carrossel de experiências">
             <article class="moment-card moment-yellow" data-category="lugares">
               <span class="moment-small-photo"><img data-photo-index="18" alt="" loading="lazy"></span>
-              <h3>Novos lugares</h3><p>Caminhos, paisagens e espaços que despertam a curiosidade.</p>
+              <h3>Olhares atentos</h3><p>Novos lugares, novos detalhes e a vontade de guardar cada descoberta.</p>
               <a href="#galeria">Ver registros <span>→</span></a>
             </article>
             <article class="moment-card moment-coral" data-category="encontros">
               <span class="moment-small-photo"><img data-photo-index="62" alt="" loading="lazy"></span>
-              <h3>Encontros pelo caminho</h3><p>Pessoas, conversas e experiências que fazem a viagem acontecer.</p>
+              <h3>Encontros pelo caminho</h3><p>As pessoas e os momentos que deram significado à experiência.</p>
               <a href="#colagem">Ver momentos <span>→</span></a>
             </article>
             <article class="moment-card moment-blue" data-category="cultura">
               <span class="moment-small-photo"><img data-photo-index="97" alt="" loading="lazy"></span>
-              <h3>Arte e cultura</h3><p>Uma oportunidade de observar a Bahia por outros olhares.</p>
+              <h3>Arte que nos atravessa</h3><p>Uma viagem para observar, sentir e aprender com a cultura.</p>
               <a href="#historia">Conhecer <span>→</span></a>
             </article>
             <article class="moment-card moment-green" data-category="memorias">
               <span class="moment-small-photo"><img data-photo-index="142" alt="" loading="lazy"></span>
-              <h3>Memórias vivas</h3><p>Imagens que guardam aquilo que não cabe só nas palavras.</p>
+              <h3>Histórias em imagens</h3><p>Registros que ajudam a reviver a rota, mesmo depois da volta.</p>
               <a href="#galeria">Explorar fotos <span>→</span></a>
             </article>
           </div>
@@ -136,7 +136,7 @@
         </div>
       </section>
 
-      <section class="story-section section-anchor" id="historia" data-header-tone="dark">
+      <section class="story-section section-anchor" id="historia" data-header-tone="light">
         <div class="story-container">
           <div class="story-date reveal"><i class="date-flower"></i><span>28 DE NOVEMBRO DE 2026</span></div>
           <div class="story-heading reveal">
@@ -183,7 +183,7 @@
         <div class="gallery-load-row"><span id="photo-total">249 FOTOGRAFIAS</span><button id="load-more" type="button">Carregar mais <span>＋</span></button></div>
       </section>
 
-      <section class="closing-section section-anchor" id="videos" data-header-tone="dark">
+      <section class="closing-section section-anchor" id="videos" data-header-tone="light">
         <div class="closing-copy reveal">
           <span class="section-eyebrow">ROTA CARYBÉ · UM REGISTRO PARA GUARDAR</span>
           <h2>O melhor da viagem<br>é aquilo que <em>fica.</em></h2>
