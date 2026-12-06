@@ -1,0 +1,75 @@
+name: Diagnosticar fotografias do ImageKit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar arquivos e testar URLs
+        env:
+          IMAGEKIT_PRIVATE_KEY: ${{ secrets.IMAGEKIT_PRIVATE_KEY }}
+        run: |
+          node <<'NODE'
+          const names = [
+            "20261128_104939.jpg",
+            "20261128_111229.jpg",
+            "20261128_111637.jpg",
+            "20261128_113834.jpg",
+            "20261128_113930.jpg",
+            "20261128_113938.jpg",
+            "20261128_113950(1).jpg"
+          ];
+
+          async function main() {
+            const key = process.env.IMAGEKIT_PRIVATE_KEY;
+            if (!key) throw new Error("Secret IMAGEKIT_PRIVATE_KEY ausente.");
+            const all = [];
+            const limit = 100;
+
+            for (let skip = 0; ; skip += limit) {
+              const params = new URLSearchParams({
+                path: "/Rota Carybé",
+                type: "file",
+                limit: String(limit),
+                skip: String(skip)
+              });
+              const response = await fetch("https://api.imagekit.io/v1/files?" + params, {
+                headers: { Authorization: "Basic " + Buffer.from(key + ":").toString("base64") }
+              });
+              if (!response.ok) throw new Error("API ImageKit: HTTP " + response.status);
+              const batch = await response.json();
+              if (!Array.isArray(batch)) throw new Error("Resposta inesperada da API.");
+              all.push(...batch);
+              if (batch.length < limit) break;
+            }
+
+            console.log("Arquivos listados na pasta:", all.length);
+            for (const name of names) {
+              const file = all.find(item => item.name === name);
+              if (!file) {
+                console.log("RESULTADO | " + name + " | NÃO ENCONTRADO NA API");
+                continue;
+              }
+              console.log("METADADOS | " + name + " | fileId=" + file.fileId + " | filePath=" + file.filePath + " | fileType=" + file.fileType);
+              for (const [label, url] of [
+                ["URL_API", file.url],
+                ["SEM_QUERY", file.url.split("?")[0]]
+              ]) {
+                try {
+                  const response = await fetch(url, { method: "GET", headers: { Range: "bytes=0-0" } });
+                  console.log("HTTP | " + name + " | " + label + " | " + response.status + " | " + response.headers.get("content-type"));
+                  await response.body?.cancel();
+                } catch (error) {
+                  console.log("HTTP | " + name + " | " + label + " | ERRO | " + error.message);
+                }
+              }
+            }
+          }
+
+          main().catch(error => { console.error(error); process.exit(1); });
+          NODE
