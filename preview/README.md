@@ -37,3 +37,5 @@ A prévia é servida por um proxy/CDN de terceiros para fins de teste. Não é a
 Prévia temporária: https://raw.githack.com/Robert-C-Santana/Rota-Caryb-/preview-ux-ui/preview/index.html
 
 O serviço de pré-visualização pode apresentar uma confirmação inicial antes de exibir páginas HTML. Confirme que deseja abrir o arquivo do repositório para continuar.
+
+Validation workflow selector corrected.
