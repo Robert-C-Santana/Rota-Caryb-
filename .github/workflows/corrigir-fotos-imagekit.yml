@@ -28,7 +28,7 @@ jobs:
 
           const ENDPOINT = "https://ik.imagekit.io/n9kagb4pl/";
           const UPLOAD_ENDPOINT = "https://upload.imagekit.io/api/v1/files/upload";
-          const TARGET_FOLDER = "/Rota Carybé Otimizadas";
+          const TARGET_FOLDER = "/Rota-Carybe-Otimizadas";
           const PIXEL_LIMIT = 24_000_000;
           const MAX_EDGE = 4800;
           const auth = "Basic " + Buffer.from(process.env.IMAGEKIT_PRIVATE_KEY + ":").toString("base64");
