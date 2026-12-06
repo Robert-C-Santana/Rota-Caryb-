@@ -1,0 +1,55 @@
+name: Verificar imagens otimizadas da galeria
+
+on:
+  push:
+    paths:
+      - ".github/workflows/verificar-imagens-otimizadas.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testar entrega das oito cópias
+        run: |
+          node <<'NODE'
+          const urls = [
+            "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_104939.jpg",
+            "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_111229.jpg",
+            "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_111637.jpg",
+            "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_113834.jpg",
+            "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_113930.jpg",
+            "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_113938.jpg",
+            "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_113950_1_.jpg",
+            "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_174434.jpg"
+          ];
+
+          async function main() {
+            let failed = 0;
+            for (const url of urls) {
+              try {
+                const response = await fetch(url);
+                const type = response.headers.get("content-type") || "";
+                const error = response.headers.get("ik-error") || "none";
+                console.log("VERIFY | " + url.split("/").pop() + " | HTTP " +
+                  response.status + " | " + type + " | ik-error=" + error);
+                if (!response.ok || !type.startsWith("image/")) {
+                  failed++;
+                  const detail = (await response.text()).slice(0, 250);
+                  console.log("DETAIL | " + detail);
+                } else {
+                  await response.body?.cancel();
+                }
+              } catch (error) {
+                failed++;
+                console.log("VERIFY_ERROR | " + url + " | " + error.message);
+              }
+            }
+            console.log("VERIFY_SUMMARY | total=" + urls.length + " | falhas=" + failed);
+            if (failed) process.exit(1);
+          }
+          main().catch(error => { console.error(error); process.exit(1); });
+          NODE
