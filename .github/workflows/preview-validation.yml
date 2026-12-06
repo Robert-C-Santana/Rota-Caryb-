@@ -37,11 +37,12 @@ jobs:
           for (const id of [
             "site-header", "menu-panel", "hero", "abertura", "moment-track",
             "moment-categories", "historia", "colagem", "galeria", "photo-grid",
-            "photo-viewer", "viewer-actions", "section-progress", "video-dialog"
+            "photo-viewer", "section-progress", "video-dialog"
           ]) {
             assert.ok(html.includes('id="' + id + '"'), "Elemento ausente: " + id);
           }
 
+          assert.ok(html.includes('class="viewer-actions"'), "Grupo de controles do visualizador ausente");
           assert.ok(html.includes('class="intro-transition'), "Card de transição flutuante ausente");
           assert.ok(html.includes('class="moments-section'), "Seção de cartões horizontais ausente");
           assert.ok(html.includes('class="photo-collage'), "Colagem assimétrica ausente");
@@ -54,7 +55,7 @@ jobs:
 
           assert.ok(css.includes("@media(max-width:760px)"), "Estilos mobile ausentes");
           assert.ok(css.includes("@media(min-width:900px)"), "Estilos desktop ausentes");
-          assert.ok(css.includes("translate(-50%,-50%)"), "Menu não está centralizado no navbar");
+          assert.ok(css.includes("left:50%;top:50%"), "Menu não está centralizado no navbar");
           assert.ok(css.includes(".intro-transition"), "Card de transição sem estilo");
           assert.ok(js.includes("navigator.share"), "Compartilhamento nativo não configurado");
           assert.ok(js.includes("IntersectionObserver"), "Animações/carregamento progressivo ausentes");
