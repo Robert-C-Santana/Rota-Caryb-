@@ -1,117 +1,106 @@
 (() => {
-  // O mesmo controlador atende o menu principal da página inicial e da galeria.
-  // As páginas institucionais permanecem sem menu, conforme o layout definido.
-  document.querySelectorAll('.nav, .info-nav').forEach((nav) => {
-    const header = nav.closest('.info-header');
-    const button = nav.querySelector('.hamburger');
-    const list = nav.querySelector('.nav-list');
-    if (!button || !list) return;
+  "use strict";
 
-    const setMenu = (open) => {
-      nav.classList.toggle('active', open);
-      header?.classList.toggle('menu-open', open);
-      button.setAttribute('aria-expanded', String(open));
-      button.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-      list.setAttribute('aria-hidden', String(!open));
-    };
+  const header = document.querySelector(".site-header");
+  const menuButton = document.getElementById("menu-toggle");
+  const menuPanel = document.getElementById("site-menu");
+  const closeButton = document.getElementById("menu-close");
+  const themeButton = document.getElementById("theme-toggle");
+  const dots = [...document.querySelectorAll(".section-dots a[href^='#']")];
 
-    setMenu(false);
-    button.addEventListener('click', () => {
-      setMenu(button.getAttribute('aria-expanded') !== 'true');
-    });
-    list.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenu(false));
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && nav.classList.contains('active')) {
-        setMenu(false);
-        button.focus();
-      }
-    });
-    document.addEventListener('click', (event) => {
-      if (nav.classList.contains('active') && !nav.contains(event.target)) {
-        setMenu(false);
-      }
-    });
+  function setMenu(open) {
+    if (!header || !menuButton || !menuPanel) return;
+    header.classList.toggle("menu-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuPanel.setAttribute("aria-hidden", String(!open));
+  }
+
+  menuButton?.addEventListener("click", () => {
+    setMenu(menuButton.getAttribute("aria-expanded") !== "true");
   });
-})();
+  closeButton?.addEventListener("click", () => setMenu(false));
 
-// Ajusta o contraste do botão conforme a área que está atrás dele.
-(() => {
-  const navs = [...document.querySelectorAll('.nav, .info-nav')];
-  if (!navs.length) return;
+  menuPanel?.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (link) setMenu(false);
+  });
 
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d', { willReadFrequently: true });
+  document.addEventListener("click", (event) => {
+    if (!header?.classList.contains("menu-open")) return;
+    if (!event.target.closest(".site-header")) setMenu(false);
+  });
 
-  const isLight = (r, g, b) => {
-    const linear = [r, g, b].map(value => {
-      value /= 255;
-      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2] > 0.52;
-  };
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
+  });
 
-  const colorIsLight = color => {
-    const values = color.match(/[\\d.]+/g);
-    if (!values || values.length < 3) return false;
-    return isLight(Number(values[0]), Number(values[1]), Number(values[2]));
-  };
-
-  const inspectBackground = (x, y) => {
-    const hidden = navs.map(nav => [nav, nav.style.visibility]);
-    navs.forEach(nav => nav.style.visibility = 'hidden');
-    const target = document.elementFromPoint(x, y);
-    hidden.forEach(([nav, visibility]) => nav.style.visibility = visibility);
-
-    if (!target) return false;
-    const image = target.closest('picture')?.querySelector('img') ||
-      (target.tagName === 'IMG' ? target : null);
-
-    if (image?.complete && image.naturalWidth && context) {
-      try {
-        const rect = image.getBoundingClientRect();
-        const scaleX = image.naturalWidth / rect.width;
-        const scaleY = image.naturalHeight / rect.height;
-        const px = Math.max(0, Math.min(image.naturalWidth - 1, Math.floor((x - rect.left) * scaleX)));
-        const py = Math.max(0, Math.min(image.naturalHeight - 1, Math.floor((y - rect.top) * scaleY)));
-        canvas.width = canvas.height = 1;
-        context.drawImage(image, px, py, 1, 1, 0, 0, 1, 1);
-        const pixel = context.getImageData(0, 0, 1, 1).data;
-        return isLight(pixel[0], pixel[1], pixel[2]);
-      } catch (_) {}
+  function setTheme(dark, animate) {
+    document.body.classList.toggle("dark-theme", dark);
+    themeButton?.classList.toggle("is-awake", Boolean(animate));
+    themeButton?.setAttribute("aria-label", dark ? "Ativar tema claro" : "Ativar tema escuro");
+    themeButton?.setAttribute("aria-pressed", String(dark));
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#24201d" : "#ffdc4e");
+    if (animate && themeButton) {
+      window.setTimeout(() => themeButton.classList.remove("is-awake"), 700);
     }
+  }
 
-    let element = target;
-    while (element && element !== document.documentElement) {
-      const background = getComputedStyle(element).backgroundColor;
-      if (background && !background.includes('rgba(0, 0, 0, 0)') && background !== 'transparent') {
-        return colorIsLight(background);
-      }
-      element = element.parentElement;
-    }
-    return colorIsLight(getComputedStyle(document.body).backgroundColor);
-  };
+  let initialDark = false;
+  try {
+    initialDark = localStorage.getItem("rota-carybe-theme") === "dark";
+  } catch {}
+  setTheme(initialDark, false);
 
-  let scheduled = false;
-  const update = () => {
-    scheduled = false;
-    navs.forEach(nav => {
-      const button = nav.querySelector('.hamburger');
-      if (!button) return;
-      const rect = button.getBoundingClientRect();
-      const light = inspectBackground(rect.left + rect.width / 2, rect.top + rect.height / 2);
-      nav.classList.toggle('light-underlay', light);
+  themeButton?.addEventListener("click", () => {
+    const dark = !document.body.classList.contains("dark-theme");
+    setTheme(dark, true);
+    try {
+      localStorage.setItem("rota-carybe-theme", dark ? "dark" : "light");
+    } catch {}
+  });
+
+  const revealItems = [...document.querySelectorAll(".reveal")];
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px 45px 0px" });
+
+    revealItems.forEach((item, index) => {
+      item.style.setProperty("--reveal-delay", Math.min(index % 4, 3) * 75 + "ms");
+      revealObserver.observe(item);
     });
-  };
-  const schedule = () => {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(update);
-  };
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  }
 
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule, { passive: true });
-  document.querySelectorAll('.hero-artwork').forEach(image => image.addEventListener('load', schedule));
-  schedule();
+  if (dots.length && "IntersectionObserver" in window) {
+    const sections = dots
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+
+      dots.forEach((link) => {
+        const active = link.getAttribute("href") === "#" + visible.target.id;
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }, { rootMargin: "-23% 0px -46% 0px", threshold: [0.05, 0.2, 0.45, 0.7] });
+
+    sections.forEach((section) => sectionObserver.observe(section));
+  }
+
+  window.addEventListener("scroll", () => {
+    header?.classList.toggle("is-scrolled", window.scrollY > 18);
+  }, { passive: true });
 })();
