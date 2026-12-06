@@ -165,6 +165,7 @@ const moveMoment = (direction) => {
 };
 // Mouse/trackpad drag for desktop; native horizontal touch gestures remain available on mobile.
 let dragStart = null;
+let suppressMomentClick = false;
 track.addEventListener("pointerdown", (event) => {
   if (event.pointerType === "touch" || event.button !== 0) return;
   dragStart = { x: event.clientX, scroll: track.scrollLeft, moved: false };
@@ -173,15 +174,24 @@ track.addEventListener("pointerdown", (event) => {
 track.addEventListener("pointermove", (event) => {
   if (!dragStart) return;
   const delta = event.clientX - dragStart.x;
-  if (Math.abs(delta) > 5) dragStart.moved = true;
+  if (Math.abs(delta) > 6) dragStart.moved = true;
   if (dragStart.moved) track.scrollLeft = dragStart.scroll - delta;
 });
-const stopDrag = () => { dragStart = null; };
+const stopDrag = () => {
+  if (dragStart?.moved) {
+    suppressMomentClick = true;
+    setTimeout(() => { suppressMomentClick = false; }, 80);
+  }
+  dragStart = null;
+};
 track.addEventListener("pointerup", stopDrag);
 track.addEventListener("pointercancel", stopDrag);
 track.addEventListener("lostpointercapture", stopDrag);
 track.addEventListener("click", (event) => {
-  if (dragStart?.moved) event.preventDefault();
+  if (suppressMomentClick) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
 }, true);
 $("#carousel-prev").addEventListener("click", () => moveMoment(-1));
 $("#carousel-next").addEventListener("click", () => moveMoment(1));
