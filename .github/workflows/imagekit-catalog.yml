@@ -24,42 +24,56 @@ jobs:
             const key = process.env.IMAGEKIT_PRIVATE_KEY;
             if (!key) throw new Error("Configure o secret IMAGEKIT_PRIVATE_KEY nas configurações do repositório.");
 
-            const all = [];
-            const limit = 100;
-            for (let skip = 0; ; skip += limit) {
-              const params = new URLSearchParams({
-                path: "/Rota Carybé",
-                type: "file",
-                limit: String(limit),
-                skip: String(skip)
-              });
-              const response = await fetch("https://api.imagekit.io/v1/files?" + params, {
-                headers: {
-                  Authorization: "Basic " + Buffer.from(key + ":").toString("base64")
+            async function listFolder(path) {
+              const all = [];
+              const limit = 100;
+              for (let skip = 0; ; skip += limit) {
+                const params = new URLSearchParams({
+                  path,
+                  type: "file",
+                  limit: String(limit),
+                  skip: String(skip)
+                });
+                const response = await fetch("https://api.imagekit.io/v1/files?" + params, {
+                  headers: {
+                    Authorization: "Basic " + Buffer.from(key + ":").toString("base64")
+                  }
+                });
+                if (!response.ok) {
+                  const detail = await response.text();
+                  throw new Error("ImageKit API respondeu " + response.status + ": " + detail);
                 }
-              });
-              if (!response.ok) {
-                const detail = await response.text();
-                throw new Error("ImageKit API respondeu " + response.status + ": " + detail);
+                const batch = await response.json();
+                if (!Array.isArray(batch)) throw new Error("Resposta inesperada da API do ImageKit.");
+                all.push(...batch);
+                if (batch.length < limit) break;
               }
-              const batch = await response.json();
-              if (!Array.isArray(batch)) throw new Error("Resposta inesperada da API do ImageKit.");
-              all.push(...batch);
-              if (batch.length < limit) break;
+              return all;
             }
+
+            const [all, optimized] = await Promise.all([
+              listFolder("/Rota Carybé"),
+              listFolder("/Rota-Carybe-Otimizadas")
+            ]);
+            const optimizedByName = new Map(
+              optimized.filter(file => file && file.fileType === "image" && file.url)
+                .map(file => [file.name, file.url])
+            );
+            const renamedPanorama = optimizedByName.get("20261128_113950_1_.jpg");
+            if (renamedPanorama) optimizedByName.set("20261128_113950(1).jpg", renamedPanorama);
 
             const photos = all
               .filter(file => file && file.fileType === "image" && file.url)
               .sort((a, b) => (a.name || "").localeCompare(b.name || "", "pt-BR", { numeric: true }))
               .map((file, index) => ({
-                src: file.url,
+                src: optimizedByName.get(file.name) || file.url,
                 alt: "Fotografia " + (index + 1) + " da viagem Rota Carybé",
                 caption: "Rota Carybé · Salvador, Bahia"
               }));
 
             if (!photos.length) throw new Error("Nenhuma fotografia encontrada em /Rota Carybé. O catálogo antigo foi preservado.");
             fs.writeFileSync("assets/photos.js", "window.ROTA_PHOTOS = " + JSON.stringify(photos, null, 2) + ";\n");
-            console.log("Catálogo atualizado com " + photos.length + " fotografias. Vídeos e outros arquivos foram ignorados.");
+            console.log("Catálogo atualizado com " + photos.length + " fotografias; " + optimizedByName.size + " cópias otimizadas foram priorizadas. Vídeos e outros arquivos foram ignorados.");
           }
 
           main().catch(error => { console.error(error); process.exit(1); });

@@ -25,7 +25,7 @@ window.ROTA_PHOTOS = [
     "caption": "Rota Carybé · Salvador, Bahia"
   },
   {
-    "src": "https://ik.imagekit.io/n9kagb4pl/Rota%20Caryb%C3%A9/20261128_104939.jpg?updatedAt=1796523197913",
+    "src": "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_104939.jpg",
     "alt": "Fotografia 6 da viagem Rota Carybé",
     "caption": "Rota Carybé · Salvador, Bahia"
   },
@@ -150,7 +150,7 @@ window.ROTA_PHOTOS = [
     "caption": "Rota Carybé · Salvador, Bahia"
   },
   {
-    "src": "https://ik.imagekit.io/n9kagb4pl/Rota%20Caryb%C3%A9/20261128_111229.jpg?updatedAt=1796523184356",
+    "src": "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_111229.jpg",
     "alt": "Fotografia 31 da viagem Rota Carybé",
     "caption": "Rota Carybé · Salvador, Bahia"
   },
@@ -170,7 +170,7 @@ window.ROTA_PHOTOS = [
     "caption": "Rota Carybé · Salvador, Bahia"
   },
   {
-    "src": "https://ik.imagekit.io/n9kagb4pl/Rota%20Caryb%C3%A9/20261128_111637.jpg?updatedAt=1796523199153",
+    "src": "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_111637.jpg",
     "alt": "Fotografia 35 da viagem Rota Carybé",
     "caption": "Rota Carybé · Salvador, Bahia"
   },
@@ -180,7 +180,7 @@ window.ROTA_PHOTOS = [
     "caption": "Rota Carybé · Salvador, Bahia"
   },
   {
-    "src": "https://ik.imagekit.io/n9kagb4pl/Rota%20Caryb%C3%A9/20261128_113834.jpg?updatedAt=1796523195396",
+    "src": "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_113834.jpg",
     "alt": "Fotografia 37 da viagem Rota Carybé",
     "caption": "Rota Carybé · Salvador, Bahia"
   },
@@ -210,17 +210,17 @@ window.ROTA_PHOTOS = [
     "caption": "Rota Carybé · Salvador, Bahia"
   },
   {
-    "src": "https://ik.imagekit.io/n9kagb4pl/Rota%20Caryb%C3%A9/20261128_113930.jpg?updatedAt=1796523191697",
+    "src": "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_113930.jpg",
     "alt": "Fotografia 43 da viagem Rota Carybé",
     "caption": "Rota Carybé · Salvador, Bahia"
   },
   {
-    "src": "https://ik.imagekit.io/n9kagb4pl/Rota%20Caryb%C3%A9/20261128_113938.jpg?updatedAt=1796523192649",
+    "src": "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_113938.jpg",
     "alt": "Fotografia 44 da viagem Rota Carybé",
     "caption": "Rota Carybé · Salvador, Bahia"
   },
   {
-    "src": "https://ik.imagekit.io/n9kagb4pl/Rota%20Caryb%C3%A9/20261128_113950(1).jpg?updatedAt=1796523184895",
+    "src": "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_113950_1_.jpg",
     "alt": "Fotografia 45 da viagem Rota Carybé",
     "caption": "Rota Carybé · Salvador, Bahia"
   },
@@ -1235,7 +1235,7 @@ window.ROTA_PHOTOS = [
     "caption": "Rota Carybé · Salvador, Bahia"
   },
   {
-    "src": "https://ik.imagekit.io/n9kagb4pl/Rota%20Caryb%C3%A9/20261128_174434.jpg?updatedAt=1796523179393",
+    "src": "https://ik.imagekit.io/n9kagb4pl/Rota-Carybe-Otimizadas/20261128_174434.jpg",
     "alt": "Fotografia 248 da viagem Rota Carybé",
     "caption": "Rota Carybé · Salvador, Bahia"
   },

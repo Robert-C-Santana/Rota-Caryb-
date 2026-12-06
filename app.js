@@ -10,7 +10,10 @@
             (url.origin === window.location.origin
               && url.pathname.startsWith("/Rota-Caryb-/assets/photos/"))
             || (url.origin === "https://ik.imagekit.io"
-              && url.pathname.startsWith("/n9kagb4pl/Rota%20Caryb%C3%A9/"))
+              && (
+                url.pathname.startsWith("/n9kagb4pl/Rota%20Caryb%C3%A9/")
+                || url.pathname.startsWith("/n9kagb4pl/Rota-Carybe-Otimizadas/")
+              ))
           ) && /\.(?:jpe?g|png|webp)$/i.test(url.pathname);
         } catch {
           return false;
