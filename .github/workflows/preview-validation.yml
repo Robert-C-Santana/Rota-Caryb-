@@ -32,7 +32,7 @@ jobs:
           const js = fs.readFileSync("preview/rota.js", "utf8");
           const catalog = fs.readFileSync("assets/photos.js", "utf8");
 
-          for (const id of ["site-header", "menu-panel", "moment-track", "photo-grid", "photo-viewer", "section-dots", "video-dialog"]) {
+          for (const id of ["site-header", "menu-panel", "moment-track", "photo-grid", "photo-viewer", "section-progress", "video-dialog"]) {
             assert.ok(html.includes('id="' + id + '"'), "Elemento ausente: " + id);
           }
           assert.ok(html.includes("Content-Security-Policy"), "CSP ausente");
