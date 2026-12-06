@@ -6,9 +6,12 @@
         if (!photo || typeof photo.src !== "string") return false;
         try {
           const url = new URL(photo.src, window.location.href);
-          return url.origin === window.location.origin
-            && url.pathname.startsWith("/Rota-Caryb-/assets/photos/")
-            && /\.(?:jpe?g|png|webp)$/i.test(url.pathname);
+          return (
+            (url.origin === window.location.origin
+              && url.pathname.startsWith("/Rota-Caryb-/assets/photos/"))
+            || (url.origin === "https://ik.imagekit.io"
+              && url.pathname.startsWith("/n9kagb4pl/Rota%20Caryb%C3%A9/"))
+          ) && /\.(?:jpe?g|png|webp)$/i.test(url.pathname);
         } catch {
           return false;
         }
