@@ -149,6 +149,7 @@ const updateMomentRotation = () => {
     const relative = (cardCentre - centre) / Math.max(1, track.clientWidth);
     const angle = Math.max(-7, Math.min(7, relative * 12));
     card.style.setProperty("--carousel-angle", angle.toFixed(2) + "deg");
+    card.style.setProperty("--carousel-y", Math.max(-8, Math.min(8, relative * -14)).toFixed(2) + "deg");
     card.classList.toggle("is-near", Math.abs(relative) < .48);
   });
 };
