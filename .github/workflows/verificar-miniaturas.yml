@@ -1,0 +1,42 @@
+name: Verificar miniaturas responsivas
+
+on:
+  push:
+    paths:
+      - ".github/workflows/verificar-miniaturas.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testar transformações do ImageKit
+        run: |
+          node <<'NODE'
+          const urls = [
+            "https://ik.imagekit.io/n9kagb4pl/tr:w-420,q-70,f-auto/Rota%20Caryb%C3%A9/20261128_104202.jpg",
+            "https://ik.imagekit.io/n9kagb4pl/tr:w-720,q-75,f-auto/Rota-Carybe-Otimizadas/20261128_104939.jpg",
+            "https://ik.imagekit.io/n9kagb4pl/tr:w-2000,q-84,f-auto/Rota%20Caryb%C3%A9/20261128_104202.jpg"
+          ];
+          async function main() {
+            let failures = 0;
+            for (const url of urls) {
+              try {
+                const response = await fetch(url);
+                const type = response.headers.get("content-type") || "";
+                console.log("THUMBNAIL | HTTP " + response.status + " | " + type + " | " + url);
+                if (!response.ok || !type.startsWith("image/")) failures++;
+                await response.body?.cancel();
+              } catch (error) {
+                failures++;
+                console.log("ERROR | " + error.message);
+              }
+            }
+            console.log("SUMMARY | tests=3 | failures=" + failures);
+            if (failures) process.exit(1);
+          }
+          main().catch(error => { console.error(error); process.exit(1); });
+          NODE
