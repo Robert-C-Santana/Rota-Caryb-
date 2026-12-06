@@ -39,3 +39,8 @@ Prévia temporária: https://raw.githack.com/Robert-C-Santana/Rota-Caryb-/previe
 O serviço de pré-visualização pode apresentar uma confirmação inicial antes de exibir páginas HTML. Confirme que deseja abrir o arquivo do repositório para continuar.
 
 Validation workflow selector corrected.
+
+
+### Revisão visual 2
+
+A interface foi recomposta para se aproximar das referências enviadas: abertura editorial escura, cartões horizontais coloridos, texto editorial com cápsula de vídeo, colagem assimétrica, galeria em mosaico e visualizador de foto com fundo desfocado. A prévia permanece isolada na branch `preview-ux-ui`.
