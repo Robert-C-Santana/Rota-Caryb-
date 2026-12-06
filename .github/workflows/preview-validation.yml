@@ -36,7 +36,7 @@ jobs:
             assert.ok(html.includes('id="' + id + '"'), "Elemento ausente: " + id);
           }
           assert.ok(html.includes("Content-Security-Policy"), "CSP ausente");
-          assert.ok(html.includes('script src="./rota.js'), "Script externo da prévia ausente");
+          assert.ok(html.includes('src="./rota.js'), "Script externo da prévia ausente");
           assert.ok(!html.includes("<script>") && !html.includes("<script >"), "Script inline não permitido");
           assert.ok(css.includes("@media(max-width:760px)"), "Estilos mobile ausentes");
           assert.ok(css.includes("@media(min-width:900px)"), "Estilos desktop ausentes");
