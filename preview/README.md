@@ -62,3 +62,6 @@ O cabeçalho usa três âncoras ópticas independentes: marca à esquerda, Menu 
 Prévia atualizada: https://raw.githack.com/Robert-C-Santana/Rota-Caryb-/preview-ux-ui/preview/index.html?rev=4
 
 Os banners são reutilizados diretamente da raiz do projeto. O catálogo de 249 imagens permanece vindo de `assets/photos.js`. Os vídeos continuam como espaços demonstrativos porque nenhum arquivo de vídeo original foi incluído no repositório.
+
+
+Validation selector adjusted for viewer action group.
